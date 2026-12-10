@@ -20,9 +20,16 @@ setLanguage("en");
   function render(){
     const rows=items.filter(i=>filter==="all"||i.cat===filter).slice(0,30);
     if(!rows.length){list.innerHTML='<p class="fine">No headlines available right now. Please check back soon.</p>';return;}
-    list.innerHTML=rows.map(i=>`<a class="nw-item" href="${esc(safe(i.link))}" target="_blank" rel="noopener noreferrer">
-      <div class="nw-meta"><span class="nw-tag">${i.cat==="commercial"?"Commercial":"General"}</span><span>${esc(i.source)}</span><span>${esc(ago(i.date))}</span></div>
-      <h3>${esc(i.title)}</h3>${i.snippet?`<p>${esc(i.snippet)}</p>`:""}</a>`).join("");
+    const ph='<div class="nw-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h2M13 10h2M9 13h2M13 13h2"/></svg>';
+    const idx=rows.findIndex(i=>i.image);
+    list.innerHTML=rows.map((i,n)=>{
+      const f=n===idx&&idx>-1&&rows.length>3&&idx<3;
+      const fall=ph+esc(i.source)+'</div>';
+      const media=i.image?`<img src="${esc(i.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+      return `<a class="nw-item${f?" feat":""}" href="${esc(safe(i.link))}" target="_blank" rel="noopener noreferrer">
+        <div class="nw-img">${fall}${media}<span class="nw-tag">${i.cat==="commercial"?"Commercial":"General"}</span></div>
+        <div class="nw-body"><div class="nw-meta">${esc(i.source)} &middot; ${esc(ago(i.date))}</div>
+        <h3>${esc(i.title)}</h3>${i.snippet?`<p>${esc(i.snippet)}</p>`:""}<div class="nw-more">Read at ${esc(i.source)} &rarr;</div></div></a>`;}).join("");
   }
   bar.addEventListener("click",e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;filter=f;
     bar.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.f===f));render();});

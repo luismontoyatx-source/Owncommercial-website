@@ -22,6 +22,25 @@ const tag = (block, name) => {
   return m ? m[1] : "";
 };
 
+function findImage(b) {
+  const pats = [
+    /<media:content[^>]+url=["']([^"']+)["'][^>]*>/i,
+    /<media:thumbnail[^>]+url=["']([^"']+)["']/i,
+    /<enclosure[^>]+url=["']([^"']+)["'][^>]*type=["']image[^"']*["']/i,
+    /<enclosure[^>]+type=["']image[^"']*["'][^>]*url=["']([^"']+)["']/i,
+    /<img[^>]+src=["']([^"']+)["']/i
+  ];
+  const src = decode(b);
+  for (const p of pats) {
+    const m = b.match(p) || src.match(p);
+    if (m) {
+      const u = decode(m[1]).trim();
+      if (/^https:\/\//i.test(u) && !/(pixel|spacer|tracking|\.gif(\?|$)|1x1)/i.test(u)) return u;
+    }
+  }
+  return "";
+}
+
 function parse(xml, feed) {
   const items = [];
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
@@ -33,7 +52,7 @@ function parse(xml, feed) {
     let snippet = strip(tag(b, "description") || tag(b, "summary"));
     if (snippet.length > 180) snippet = snippet.slice(0, 177).replace(/\s+\S*$/, "") + "...";
     if (!title || !/^https?:\/\//i.test(link) || isNaN(d)) continue;
-    items.push({ title, link, date: d.toISOString(), snippet, source: feed.source, cat: feed.cat });
+    items.push({ title, link, date: d.toISOString(), snippet, image: findImage(b), source: feed.source, cat: feed.cat });
   }
   return items;
 }
