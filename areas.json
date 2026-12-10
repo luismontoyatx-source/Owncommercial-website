@@ -5,14 +5,23 @@
    "name": "Northwest Houston / Spring Branch",
    "lat": 29.83,
    "lng": -95.52,
-   "count": 532,
+   "count": 584,
    "types": {
     "Flex": 81,
     "Industrial": 267,
-    "Retail": 167,
+    "Retail": 219,
     "Specialty": 2,
     "Office": 13,
     "Industrial (Strip Center)": 2
+   }
+  },
+  {
+   "name": "Dallas",
+   "lat": 32.8,
+   "lng": -96.75,
+   "count": 506,
+   "types": {
+    "Industrial": 506
    }
   },
   {
@@ -26,6 +35,25 @@
     "Retail": 153,
     "Office": 5,
     "Specialty": 5
+   }
+  },
+  {
+   "name": "Fort Worth",
+   "lat": 32.78,
+   "lng": -97.3,
+   "count": 353,
+   "types": {
+    "Industrial": 352,
+    "Industrial (Strip Center)": 1
+   }
+  },
+  {
+   "name": "San Antonio",
+   "lat": 29.45,
+   "lng": -98.49,
+   "count": 329,
+   "types": {
+    "Industrial": 329
    }
   },
   {
@@ -44,12 +72,22 @@
    }
   },
   {
+   "name": "Austin",
+   "lat": 30.27,
+   "lng": -97.74,
+   "count": 265,
+   "types": {
+    "Industrial": 264,
+    "Industrial (Strip Center)": 1
+   }
+  },
+  {
    "name": "Katy",
    "lat": 29.79,
    "lng": -95.82,
-   "count": 245,
+   "count": 253,
    "types": {
-    "Retail": 194,
+    "Retail": 202,
     "Industrial": 30,
     "Flex": 11,
     "Office": 6,
@@ -59,12 +97,46 @@
    }
   },
   {
+   "name": "West Houston / Addicks",
+   "lat": 29.83,
+   "lng": -95.65,
+   "count": 252,
+   "types": {
+    "Industrial": 62,
+    "Retail": 183,
+    "Flex": 3,
+    "Office": 3,
+    "Office (Strip Center)": 1
+   }
+  },
+  {
+   "name": "Southwest Houston / Westchase",
+   "lat": 29.7,
+   "lng": -95.55,
+   "count": 251,
+   "types": {
+    "Retail": 102,
+    "Industrial": 147,
+    "Office (Neighborhood Center)": 1,
+    "Flex": 1
+   }
+  },
+  {
+   "name": "Irving / Las Colinas / DFW Airport",
+   "lat": 32.9,
+   "lng": -96.98,
+   "count": 200,
+   "types": {
+    "Industrial": 200
+   }
+  },
+  {
    "name": "Spring / The Woodlands",
    "lat": 30.08,
    "lng": -95.42,
-   "count": 176,
+   "count": 190,
    "types": {
-    "Industrial": 43,
+    "Industrial": 57,
     "Retail": 110,
     "Flex": 9,
     "Office": 8,
@@ -75,28 +147,31 @@
    }
   },
   {
-   "name": "West Houston / Addicks",
-   "lat": 29.83,
-   "lng": -95.65,
-   "count": 172,
+   "name": "Arlington / Grand Prairie",
+   "lat": 32.7,
+   "lng": -97.05,
+   "count": 187,
    "types": {
-    "Industrial": 62,
-    "Retail": 103,
-    "Flex": 3,
-    "Office": 3,
-    "Office (Strip Center)": 1
+    "Industrial": 187
    }
   },
   {
-   "name": "Southwest Houston / Westchase",
-   "lat": 29.7,
-   "lng": -95.55,
-   "count": 152,
+   "name": "Plano / Frisco / Denton",
+   "lat": 33.05,
+   "lng": -96.98,
+   "count": 172,
    "types": {
-    "Industrial": 147,
-    "Retail": 3,
-    "Office (Neighborhood Center)": 1,
-    "Flex": 1
+    "Industrial": 172
+   }
+  },
+  {
+   "name": "North Austin suburbs",
+   "lat": 30.52,
+   "lng": -97.68,
+   "count": 165,
+   "types": {
+    "Industrial": 163,
+    "Industrial (Neighborhood Center)": 2
    }
   },
   {
@@ -109,6 +184,16 @@
     "Industrial (Strip Center)": 1,
     "Industrial (Neighborhood Center)": 2,
     "Retail": 19
+   }
+  },
+  {
+   "name": "Stafford / Missouri City",
+   "lat": 29.62,
+   "lng": -95.55,
+   "count": 124,
+   "types": {
+    "Retail": 85,
+    "Industrial": 39
    }
   },
   {
@@ -135,6 +220,19 @@
    }
   },
   {
+   "name": "Sugar Land",
+   "lat": 29.6,
+   "lng": -95.62,
+   "count": 108,
+   "types": {
+    "Retail": 88,
+    "Industrial": 13,
+    "Office": 4,
+    "Specialty": 2,
+    "Flex": 1
+   }
+  },
+  {
    "name": "Cypress",
    "lat": 29.97,
    "lng": -95.7,
@@ -149,6 +247,71 @@
    }
   },
   {
+   "name": "Conroe / Magnolia",
+   "lat": 30.25,
+   "lng": -95.47,
+   "count": 102,
+   "types": {
+    "Industrial": 101,
+    "Industrial (Strip Center)": 1
+   }
+  },
+  {
+   "name": "Waco / Temple / Killeen",
+   "lat": 31.2,
+   "lng": -97.25,
+   "count": 96,
+   "types": {
+    "Industrial": 96
+   }
+  },
+  {
+   "name": "Tomball",
+   "lat": 30.1,
+   "lng": -95.62,
+   "count": 90,
+   "types": {
+    "Industrial": 70,
+    "Industrial (Neighborhood Center)": 1,
+    "Retail": 12,
+    "Industrial (Strip Center)": 3,
+    "Flex": 3,
+    "Flex (Neighborhood Center)": 1
+   }
+  },
+  {
+   "name": "Richmond / Fulshear",
+   "lat": 29.62,
+   "lng": -95.77,
+   "count": 89,
+   "types": {
+    "Industrial": 6,
+    "Retail": 76,
+    "Office": 1,
+    "Specialty": 1,
+    "Flex": 5
+   }
+  },
+  {
+   "name": "New Braunfels / Schertz / Seguin",
+   "lat": 29.65,
+   "lng": -98.15,
+   "count": 88,
+   "types": {
+    "Industrial": 87,
+    "Industrial (Community Center)": 1
+   }
+  },
+  {
+   "name": "South of Austin (Buda / Kyle / San Marcos)",
+   "lat": 30.0,
+   "lng": -97.88,
+   "count": 73,
+   "types": {
+    "Industrial": 73
+   }
+  },
+  {
    "name": "Pasadena / Deer Park",
    "lat": 29.68,
    "lng": -95.19,
@@ -158,16 +321,13 @@
    }
   },
   {
-   "name": "Richmond / Fulshear",
-   "lat": 29.62,
-   "lng": -95.77,
-   "count": 69,
+   "name": "Pearland",
+   "lat": 29.56,
+   "lng": -95.29,
+   "count": 67,
    "types": {
-    "Industrial": 6,
-    "Retail": 56,
-    "Office": 1,
-    "Specialty": 1,
-    "Flex": 5
+    "Industrial": 16,
+    "Retail": 51
    }
   },
   {
@@ -181,16 +341,14 @@
    }
   },
   {
-   "name": "Tomball",
-   "lat": 30.1,
-   "lng": -95.62,
+   "name": "Rosenberg",
+   "lat": 29.56,
+   "lng": -95.81,
    "count": 43,
    "types": {
-    "Industrial": 26,
-    "Industrial (Neighborhood Center)": 1,
-    "Retail": 12,
-    "Flex": 3,
-    "Flex (Neighborhood Center)": 1
+    "Industrial": 15,
+    "Industrial (Strip Center)": 1,
+    "Retail": 27
    }
   },
   {
@@ -203,22 +361,9 @@
    }
   },
   {
-   "name": "Sugar Land",
-   "lat": 29.6,
-   "lng": -95.62,
-   "count": 40,
-   "types": {
-    "Industrial": 13,
-    "Office": 4,
-    "Retail": 20,
-    "Specialty": 2,
-    "Flex": 1
-   }
-  },
-  {
-   "name": "Stafford / Missouri City",
-   "lat": 29.62,
-   "lng": -95.55,
+   "name": "South Dallas County",
+   "lat": 32.45,
+   "lng": -96.85,
    "count": 39,
    "types": {
     "Industrial": 39
@@ -234,6 +379,25 @@
    }
   },
   {
+   "name": "Cleburne / Alvarado",
+   "lat": 32.4,
+   "lng": -97.25,
+   "count": 35,
+   "types": {
+    "Industrial": 35
+   }
+  },
+  {
+   "name": "Alvin / Manvel / Rosharon",
+   "lat": 29.45,
+   "lng": -95.35,
+   "count": 27,
+   "types": {
+    "Industrial": 10,
+    "Retail": 17
+   }
+  },
+  {
    "name": "Brookshire / Waller",
    "lat": 29.79,
    "lng": -95.95,
@@ -246,22 +410,12 @@
    }
   },
   {
-   "name": "Pearland",
-   "lat": 29.56,
-   "lng": -95.29,
-   "count": 16,
+   "name": "League City / Texas City",
+   "lat": 29.45,
+   "lng": -94.98,
+   "count": 22,
    "types": {
-    "Industrial": 16
-   }
-  },
-  {
-   "name": "Rosenberg",
-   "lat": 29.56,
-   "lng": -95.81,
-   "count": 16,
-   "types": {
-    "Industrial": 15,
-    "Industrial (Strip Center)": 1
+    "Industrial": 22
    }
   },
   {
@@ -277,6 +431,15 @@
    "name": "Channelview",
    "lat": 29.78,
    "lng": -95.12,
+   "count": 7,
+   "types": {
+    "Industrial": 7
+   }
+  },
+  {
+   "name": "College Station",
+   "lat": 30.63,
+   "lng": -96.33,
    "count": 7,
    "types": {
     "Industrial": 7
