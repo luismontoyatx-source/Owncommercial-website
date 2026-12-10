@@ -80,16 +80,39 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
     if(!q)return;
     if(q!==last){
       last=q;msg.textContent="Searching...";
-      try{
-        const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q));
-        const d=await r.json();
-        if(!d.length){msg.textContent="Address not found yet. Add the city or check the spelling.";return;}
-        const pt=[+d[0].lat,+d[0].lon];
-        map.setView(pt,d[0].type==="city"||d[0].addresstype==="city"?12:17);
-        if(marker)marker.setLatLng(pt);else marker=L.marker(pt).addTo(map);
-        msg.textContent=d[0].display_name;
-      }catch(e){msg.textContent="Map lookup unavailable right now. You can still submit the form.";}
+      const hit=await geocode(q);
+      if(!hit){msg.textContent="Could not find that address. Check the spelling or add the city and ZIP.";return;}
+      const pt=hit.pt;
+      map.setView(pt,hit.exact?17:13);
+      if(marker)marker.setLatLng(pt);else marker=L.marker(pt).addTo(map);
+      msg.textContent=hit.exact?hit.label:"Showing the general area ("+hit.label+"). Exact pin not found.";
     }
+  }
+  async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();}
+  async function tryNom(q){
+    try{const d=await getJSON("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q));
+      return d.length?{pt:[+d[0].lat,+d[0].lon],label:d[0].display_name}:null;}catch(e){return null;}
+  }
+  async function tryPhoton(q){
+    try{const d=await getJSON("https://photon.komoot.io/api/?limit=1&lat=29.76&lon=-95.37&q="+encodeURIComponent(q));
+      const f=d.features&&d.features[0];if(!f)return null;
+      const p=f.properties||{};
+      return {pt:[f.geometry.coordinates[1],f.geometry.coordinates[0]],label:[p.name,p.street,p.housenumber,p.city,p.state].filter(Boolean).join(", "),house:!!p.housenumber};
+    }catch(e){return null;}
+  }
+  async function geocode(q){
+    const withTX=/\btx\b|texas/i.test(q)?q:q+", TX";
+    let r=await tryPhoton(withTX);
+    if(r&&r.house)return {pt:r.pt,label:r.label,exact:true};
+    const n=await tryNom(withTX);
+    if(n)return {pt:n.pt,label:n.label,exact:true};
+    if(r)return {pt:r.pt,label:r.label,exact:true};
+    const noNum=withTX.replace(/^\s*\d+[\w-]*\s+/,"");
+    const n2=await tryNom(noNum);
+    if(n2)return {pt:n2.pt,label:n2.label,exact:false};
+    const rest=withTX.split(",").slice(1).join(",").trim();
+    if(rest){const n3=await tryNom(rest);if(n3)return {pt:n3.pt,label:n3.label,exact:false};}
+    return null;
   }
   function later(){clearTimeout(timer);timer=setTimeout(update,1000);}
   f.street_address.addEventListener("input",later);
