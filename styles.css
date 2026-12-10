@@ -26,3 +26,5 @@
 .b3d-swatch{display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:10px;border:0.5px solid rgba(147,197,253,0.3);background:rgba(255,255,255,0.05);cursor:pointer;color:#fff;font-size:13px;text-align:center}
 .b3d-swatch.sel{border:2px solid #3B82F6;background:rgba(59,130,246,0.2)}
 .b3d-continue{display:inline-block;margin-top:10px;background:#3B82F6;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+
+footer .legal{margin-top:8px;font-size:13px;line-height:1.6}footer .legal a{color:var(--accent2);text-decoration:underline}
