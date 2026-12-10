@@ -7,6 +7,7 @@
 <meta name="description" content="Commercial real estate guidance for business owners.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
 <script>
@@ -58,6 +59,10 @@
       <div class="grid">
         <div><label data-en="Preferred Area" data-es="Área Preferida">Preferred Area</label><input name="preferred_area" placeholder="e.g. Katy, Cypress, Houston"></div>
         <div><label><span data-en="Timeline" data-es="Tiempo Estimado">Timeline</span> *</label><select name="timeline" required><option value="">Select one</option><option>Immediately</option><option>Within 30 Days</option><option>1-3 Months</option><option>3-6 Months</option><option>6-12 Months</option><option>12+ Months</option><option>Just Exploring</option></select></div>
+      </div>
+      <div id="areaMapWrap" style="margin-top:16px">
+        <div id="areaMap" style="height:300px;border-radius:16px;border:1px solid var(--line)"></div>
+        <p class="fine" id="areaMapMsg" data-en="Type an area above and the map will show it." data-es="Escriba una zona arriba y el mapa la mostrará.">Type an area above and the map will show it.</p>
       </div>
     </div>
 
@@ -113,6 +118,8 @@
 
 <footer>© <span id="year"></span> OwnCommercial.ai.</footer>
 <script src="imgBuilder.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="script.js"></script>
+<script src="areaMap.js"></script>
 </body>
 </html>
