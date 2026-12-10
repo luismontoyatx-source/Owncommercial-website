@@ -15,6 +15,11 @@
       pts.push([a.lat,a.lng]);
     });
     
+    var tb=document.getElementById("availTable");
+    if(tb){var rows=(d.areas||[]).filter(function(a){return a.count>=3}).sort(function(a,b){return b.count-a.count});
+      tb.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="text-align:left;color:#93c5fd"><th style="padding:8px">Area</th><th style="padding:8px">Spaces available</th><th style="padding:8px">Retail</th><th style="padding:8px">Flex / Industrial</th><th style="padding:8px">Office / Other</th></tr></thead><tbody>'+
+      rows.map(function(a){var t=a.types||{},r=t.Retail||0,f=(t.Flex||0)+(t.Industrial||0),o=a.count-r-f;
+        return '<tr style="border-top:1px solid #263244"><td style="padding:8px;font-weight:700">'+a.name+'</td><td style="padding:8px">'+a.count+'</td><td style="padding:8px">'+r+'</td><td style="padding:8px">'+f+'</td><td style="padding:8px">'+o+'</td></tr>';}).join("")+'</tbody></table>';}
     note.textContent=pts.length?("Availability by area, updated "+(d.updated||"")+". Zoom out to see Dallas, Austin and San Antonio. Exact locations are shared on request."):"Check back soon for area availability.";
   }).catch(function(){note.textContent="";});
 })();

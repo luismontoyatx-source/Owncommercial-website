@@ -39,7 +39,8 @@
   <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
   <nav>
     <a href="index.html" data-en="Buy / Lease" data-es="Comprar / Arrendar">Buy / Lease</a>
-    <a href="listings.html" data-en="Listings" data-es="Propiedades">Listings</a>
+    <a href="listings.html" data-en="Availability" data-es="Disponibilidad">Availability</a>
+    <a href="calculator.html" data-en="Own vs. Rent" data-es="Comprar vs. Rentar">Own vs. Rent</a>
     <a href="sell.html" data-en="Sell" data-es="Vender">Sell</a>
   </nav>
 </header>
@@ -50,10 +51,11 @@
     <button id="btn-es" onclick="setLanguage('es')">Español</button>
   </div>
   <p class="eyebrow" data-en="Available Properties" data-es="Propiedades Disponibles">Available Properties</p>
-  <h1 data-en="Commercial listings and market info." data-es="Propiedades comerciales e información del mercado.">Commercial listings and market info.</h1>
-  <p class="sub" data-en="Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it." data-es="Propiedades disponibles ahora, además de folletos y actualizaciones del mercado. ¿No ve lo que necesita? Díganos y lo buscaremos.">Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it.</p>
+  <h1 data-en="Commercial availability by area." data-es="Disponibilidad comercial por zona.">Commercial availability by area.</h1>
+  <p class="sub" data-en="Space available now by area, plus listings and market updates. Tell us what you need and we'll find the right fit." data-es="Propiedades disponibles ahora, además de folletos y actualizaciones del mercado. ¿No ve lo que necesita? Díganos y lo buscaremos.">Space available now by area, plus listings and market updates. Tell us what you need and we'll find the right fit.</p>
   <div id="availMap" style="height:380px;border-radius:18px;border:1px solid var(--line);margin:24px 0 6px"></div>
   <p class="fine" id="availNote"></p>
+  <div id="availTable" style="margin:14px 0 8px;overflow-x:auto"></div>
   <div class="lst-bar" id="filters"></div>
   <div class="lst-grid" id="listings"></div>
   <div class="card lst-empty" id="empty" style="display:none">

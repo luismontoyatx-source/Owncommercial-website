@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Own vs. Rent Calculator | OwnCommercial.ai</title>
+<meta name="description" content="Estimate the down payment and monthly payment to buy commercial property for your business, and compare it to renting.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style>
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.res{display:grid;gap:12px}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.res .row b{color:var(--accent2);font-size:18px}
+.big{font-size:34px;font-weight:900;color:var(--accent2)}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E3Y0C78PPT');
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav>
+    <a href="index.html" data-en="Buy / Lease" data-es="Comprar / Arrendar">Buy / Lease</a>
+    <a href="listings.html" data-en="Availability" data-es="Disponibilidad">Availability</a>
+    <a href="calculator.html" data-en="Own vs. Rent" data-es="Comprar vs. Rentar">Own vs. Rent</a>
+    <a href="sell.html" data-en="Sell" data-es="Vender">Sell</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="lang">
+    <button id="btn-en" onclick="setLanguage('en')">English</button>
+    <button id="btn-es" onclick="setLanguage('es')">Español</button>
+  </div>
+  <p class="eyebrow" data-en="Owner-User Calculator" data-es="Calculadora para Dueños">Owner-User Calculator</p>
+  <h1 data-en="Own your building or keep renting?" data-es="¿Comprar su local o seguir rentando?">Own your building or keep renting?</h1>
+  <p class="sub" data-en="Enter a rough price and your current rent. See an estimate of the down payment and monthly payment, and how much of it builds equity instead of going to a landlord." data-es="Ingrese un precio aproximado y su renta actual. Vea un estimado del enganche y el pago mensual, y cuánto se convierte en capital en lugar de ir al arrendador.">Enter a rough price and your current rent. See an estimate of the down payment and monthly payment, and how much of it builds equity instead of going to a landlord.</p>
+
+  <div class="calc" style="margin-top:26px">
+    <div class="form-block">
+      <h3 data-en="Your numbers" data-es="Sus números">Your numbers</h3>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div><label data-en="Purchase price ($)" data-es="Precio de compra ($)">Purchase price ($)</label><input id="price" type="number" inputmode="decimal" value="1500000" min="0"></div>
+        <div><label data-en="Down payment (%)" data-es="Enganche (%)">Down payment (%)</label><input id="down" type="number" inputmode="decimal" value="10" min="0" max="100" step="0.5"></div>
+        <div><label data-en="Interest rate (%) - enter a current quote" data-es="Tasa de interés (%) - use una cotización actual">Interest rate (%) - enter a current quote</label><input id="rate" type="number" inputmode="decimal" value="7.5" min="0" step="0.05"></div>
+        <div><label data-en="Loan term (years)" data-es="Plazo (años)">Loan term (years)</label><input id="term" type="number" inputmode="decimal" value="25" min="1" max="30"></div>
+        <div><label data-en="Yearly taxes, insurance and upkeep ($)" data-es="Impuestos, seguro y mantenimiento anual ($)">Yearly taxes, insurance and upkeep ($)</label><input id="opex" type="number" inputmode="decimal" value="30000" min="0"></div>
+        <div><label data-en="Your current rent per month ($)" data-es="Su renta actual por mes ($)">Your current rent per month ($)</label><input id="rent" type="number" inputmode="decimal" value="9000" min="0"></div>
+      </div>
+    </div>
+    <div class="card res">
+      <div><div class="fine" data-en="Estimated monthly cost to own" data-es="Costo mensual estimado de ser dueño">Estimated monthly cost to own</div><div class="big" id="oMonthly">-</div></div>
+      <div class="row"><span data-en="Down payment" data-es="Enganche">Down payment</span><b id="oDown">-</b></div>
+      <div class="row"><span data-en="Loan amount" data-es="Monto del préstamo">Loan amount</span><b id="oLoan">-</b></div>
+      <div class="row"><span data-en="Loan payment (principal + interest)" data-es="Pago del préstamo (capital + interés)">Loan payment (principal + interest)</span><b id="oPI">-</b></div>
+      <div class="row"><span data-en="Taxes, insurance, upkeep (monthly)" data-es="Impuestos, seguro, mantenimiento (mensual)">Taxes, insurance, upkeep (monthly)</span><b id="oOpex">-</b></div>
+      <div class="row"><span data-en="Your current rent" data-es="Su renta actual">Your current rent</span><b id="oRent">-</b></div>
+      <div class="row"><span data-en="Difference per month (own minus rent)" data-es="Diferencia por mes (dueño menos renta)">Difference per month (own minus rent)</span><b id="oDiff">-</b></div>
+      <div class="row"><span data-en="Loan paid down in 5 years (equity you build)" data-es="Préstamo pagado en 5 años (capital que acumula)">Loan paid down in 5 years (equity you build)</span><b id="oEq">-</b></div>
+      <a class="cta" href="index.html#intake" data-en="Talk to Luis about buying" data-es="Hable con Luis sobre comprar">Talk to Luis about buying</a>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:18px;max-width:820px" data-en="This is an estimate for education only, not a loan offer, approval or commitment. Actual rates, fees, down payment and terms depend on the lender and program (for example SBA 504 or 7(a)) and your qualifications. Property values and equity can go down as well as up. Talk to a lender for a real quote." data-es="Este es un estimado educativo, no una oferta, aprobación ni compromiso de préstamo. Las tasas, cargos, enganche y plazos reales dependen del prestamista, el programa (por ejemplo SBA 504 o 7(a)) y su perfil. Los valores y el capital pueden subir o bajar. Hable con un prestamista para una cotización real.">This is an estimate for education only, not a loan offer, approval or commitment. Actual rates, fees, down payment and terms depend on the lender and program (for example SBA 504 or 7(a)) and your qualifications. Property values and equity can go down as well as up. Talk to a lender for a real quote.</p>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script src="calculator.js"></script>
+</body>
+</html>
