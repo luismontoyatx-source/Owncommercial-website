@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Listings | OwnCommercial.ai</title>
+<meta name="description" content="Available commercial properties and market information from Luis Montoya, Houston commercial real estate advisor.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style>
+.lst-bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.lst-bar button{background:#0b1220;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.lst-bar button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.lst-card{background:rgba(17,24,39,.9);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.lst-img{height:200px;background:#0b1220 center/cover no-repeat;position:relative}
+.lst-tag{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.lst-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lst-body h3{margin:0;font-size:19px}
+.lst-price{color:var(--accent2);font-weight:900;font-size:20px}
+.lst-meta{color:var(--muted);font-size:14px}
+.lst-desc{color:#cbd5e1;font-size:14px;line-height:1.55}
+.lst-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.lst-actions a{padding:10px 14px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;background:var(--accent);color:#fff}
+.lst-actions a.alt{background:#1e293b;color:#e5e7eb}
+.lst-empty{padding:40px;text-align:center}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E3Y0C78PPT');
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav>
+    <a href="index.html" data-en="Buy / Lease" data-es="Comprar / Arrendar">Buy / Lease</a>
+    <a href="listings.html" data-en="Listings" data-es="Propiedades">Listings</a>
+    <a href="sell.html" data-en="Sell" data-es="Vender">Sell</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="lang">
+    <button id="btn-en" onclick="setLanguage('en')">English</button>
+    <button id="btn-es" onclick="setLanguage('es')">Español</button>
+  </div>
+  <p class="eyebrow" data-en="Available Properties" data-es="Propiedades Disponibles">Available Properties</p>
+  <h1 data-en="Commercial listings and market info." data-es="Propiedades comerciales e información del mercado.">Commercial listings and market info.</h1>
+  <p class="sub" data-en="Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it." data-es="Propiedades disponibles ahora, además de folletos y actualizaciones del mercado. ¿No ve lo que necesita? Díganos y lo buscaremos.">Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it.</p>
+  <div class="lst-bar" id="filters"></div>
+  <div class="lst-grid" id="listings"></div>
+  <div class="card lst-empty" id="empty" style="display:none">
+    <h3 data-en="New listings coming soon." data-es="Pronto habrá nuevas propiedades.">New listings coming soon.</h3>
+    <p class="sub" style="margin:0 auto" data-en="Tell us what you're looking for and we'll match you with off-market and upcoming opportunities." data-es="Díganos qué busca y lo conectaremos con oportunidades fuera de mercado y próximas.">Tell us what you're looking for and we'll match you with off-market and upcoming opportunities.</p>
+    <a class="cta" href="index.html#intake" data-en="Tell Us What You Need" data-es="Díganos Qué Necesita">Tell Us What You Need</a>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div>
+    <p class="eyebrow" data-en="Interested?" data-es="¿Le interesa?">Interested?</p>
+    <h2 data-en="Call or email directly." data-es="Llame o escriba directamente.">Call or email directly.</h2>
+  </div>
+  <div class="card">
+    <h3>OwnCommercial.ai</h3>
+    <p><strong>Phone:</strong> <a href="tel:7134312622" style="color:var(--accent2)">713-431-2622</a></p>
+    <p><strong>Email:</strong> Luis.montoya@expcommercial.com</p>
+    <p class="fine">Texas commercial real estate services subject to brokerage requirements and applicable advertising rules.</p>
+  </div>
+</section>
+<footer>© <span id="year"></span> OwnCommercial.ai.</footer>
+<script src="listings.js"></script>
+</body>
+</html>

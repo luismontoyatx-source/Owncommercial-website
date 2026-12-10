@@ -1,0 +1,16 @@
+{
+  "_how_to_use": "Copy an item into listings.json. Put photos and PDFs in the 'listings' folder. Remove the item to take it off the site, or add \"hidden\": true.",
+  "listings": [
+    {
+      "title": "Example Warehouse in Houston",
+      "status": "For Sale",
+      "type": "Industrial / Warehouse",
+      "address": "123 Example St, Houston, TX 77002",
+      "size": "12,000 sq ft",
+      "price": "$1,850,000",
+      "description": "Short description of the property, highlights and terms.",
+      "image": "listings/example.jpg",
+      "flyer": "listings/example-flyer.pdf"
+    }
+  ]
+}
