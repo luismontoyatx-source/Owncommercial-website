@@ -2,285 +2,284 @@
  "updated": "December 2026",
  "areas": [
   {
-   "name": "Northwest Houston / Hwy 290 (77041)",
-   "lat": 29.862,
-   "lng": -95.598,
-   "count": 122,
+   "name": "Northwest Houston / Spring Branch",
+   "lat": 29.83,
+   "lng": -95.52,
+   "count": 532,
    "types": {
-    "Flex": 18,
-    "Industrial": 89,
-    "Retail": 15
-   }
-  },
-  {
-   "name": "Northwest Houston (77092)",
-   "lat": 29.829,
-   "lng": -95.463,
-   "count": 108,
-   "types": {
-    "Flex": 16,
-    "Industrial": 58,
-    "Retail": 30,
-    "Office": 3,
-    "Industrial (Strip Center)": 1
-   }
-  },
-  {
-   "name": "Katy South / Cinco Ranch (77494)",
-   "lat": 29.735,
-   "lng": -95.815,
-   "count": 80,
-   "types": {
-    "Retail": 71,
-    "Flex": 3,
+    "Flex": 81,
+    "Industrial": 267,
+    "Retail": 167,
     "Specialty": 2,
-    "Industrial": 4
+    "Office": 13,
+    "Industrial (Strip Center)": 2
    }
   },
   {
-   "name": "Katy North (77449)",
-   "lat": 29.836,
-   "lng": -95.742,
-   "count": 79,
+   "name": "North Houston / Greenspoint",
+   "lat": 29.93,
+   "lng": -95.42,
+   "count": 443,
    "types": {
-    "Retail": 55,
-    "Industrial": 18,
-    "Flex": 3,
-    "Flex (Strip Center)": 1,
-    "Office": 2
+    "Industrial": 217,
+    "Flex": 63,
+    "Retail": 153,
+    "Office": 5,
+    "Specialty": 5
    }
   },
   {
-   "name": "West Houston / Bear Creek (77084)",
-   "lat": 29.842,
-   "lng": -95.65,
-   "count": 75,
+   "name": "Northwest Houston / Hwy 290",
+   "lat": 29.89,
+   "lng": -95.58,
+   "count": 301,
    "types": {
-    "Flex": 10,
-    "Industrial": 17,
-    "Retail": 44,
-    "Office": 2,
-    "Specialty": 1,
-    "Office (Strip Center)": 1
-   }
-  },
-  {
-   "name": "Spring Branch (77055)",
-   "lat": 29.8,
-   "lng": -95.495,
-   "count": 75,
-   "types": {
-    "Industrial": 32,
+    "Flex": 28,
+    "Industrial": 103,
+    "Specialty": 4,
+    "Retail": 155,
     "Industrial (Strip Center)": 1,
-    "Retail": 32,
-    "Flex": 6,
-    "Office": 4
+    "Office": 8,
+    "Flex (Strip Center)": 2
    }
   },
   {
-   "name": "Westside Houston (77043)",
-   "lat": 29.805,
-   "lng": -95.558,
-   "count": 57,
-   "types": {
-    "Industrial": 32,
-    "Flex": 22,
-    "Retail": 3
-   }
-  },
-  {
-   "name": "Northwest Houston / Jersey Village (77040)",
-   "lat": 29.868,
-   "lng": -95.532,
-   "count": 57,
-   "types": {
-    "Industrial": 25,
-    "Flex": 16,
-    "Specialty": 1,
-    "Retail": 14,
-    "Office": 1
-   }
-  },
-  {
-   "name": "Spring Branch North (77080)",
-   "lat": 29.816,
-   "lng": -95.529,
-   "count": 55,
-   "types": {
-    "Industrial": 28,
-    "Retail": 18,
-    "Specialty": 1,
-    "Flex": 6,
-    "Office": 2
-   }
-  },
-  {
-   "name": "Cypress / Northwest Houston (77095)",
-   "lat": 29.891,
-   "lng": -95.646,
-   "count": 49,
-   "types": {
-    "Retail": 31,
-    "Industrial": 10,
-    "Office": 3,
-    "Flex": 5
-   }
-  },
-  {
-   "name": "Katy (77450)",
-   "lat": 29.768,
-   "lng": -95.727,
-   "count": 48,
-   "types": {
-    "Retail": 45,
-    "Office": 2,
-    "Office (Strip Center)": 1
-   }
-  },
-  {
-   "name": "Katy / Fry Road (77493)",
-   "lat": 29.861,
-   "lng": -95.824,
-   "count": 40,
-   "types": {
-    "Flex": 5,
-    "Retail": 25,
-    "Office": 2,
-    "Industrial": 8
-   }
-  },
-  {
-   "name": "Cypress West (77433)",
-   "lat": 29.932,
-   "lng": -95.76,
-   "count": 39,
-   "types": {
-    "Industrial": 4,
-    "Retail": 32,
-    "Office (Community Center)": 1,
-    "Office": 1,
-    "Flex": 1
-   }
-  },
-  {
-   "name": "Richmond / Sugar Land (77407)",
-   "lat": 29.675,
-   "lng": -95.715,
-   "count": 36,
-   "types": {
-    "Retail": 31,
-    "Industrial": 3,
-    "Flex": 2
-   }
-  },
-  {
-   "name": "Northwest Houston / Jones Rd (77065)",
-   "lat": 29.924,
-   "lng": -95.582,
-   "count": 35,
-   "types": {
-    "Specialty": 1,
-    "Retail": 29,
-    "Industrial (Strip Center)": 1,
-    "Office": 1,
-    "Industrial": 3
-   }
-  },
-  {
-   "name": "Richmond / Fulshear (77406)",
-   "lat": 29.62,
-   "lng": -95.78,
-   "count": 25,
-   "types": {
-    "Retail": 20,
-    "Specialty": 1,
-    "Flex": 3,
-    "Industrial": 1
-   }
-  },
-  {
-   "name": "Brookshire (77423)",
+   "name": "Katy",
    "lat": 29.79,
-   "lng": -95.96,
-   "count": 22,
+   "lng": -95.82,
+   "count": 245,
    "types": {
-    "Retail": 4,
-    "Industrial": 15,
-    "Office": 2,
-    "Flex": 1
-   }
-  },
-  {
-   "name": "Sugar Land (77498)",
-   "lat": 29.65,
-   "lng": -95.628,
-   "count": 16,
-   "types": {
-    "Industrial": 3,
-    "Retail": 8,
+    "Retail": 194,
+    "Industrial": 30,
+    "Flex": 11,
+    "Office": 6,
     "Specialty": 2,
-    "Office": 2,
-    "Flex": 1
+    "Flex (Strip Center)": 1,
+    "Office (Strip Center)": 1
    }
   },
   {
-   "name": "Westchase (77082)",
-   "lat": 29.724,
-   "lng": -95.598,
-   "count": 9,
+   "name": "Spring / The Woodlands",
+   "lat": 30.08,
+   "lng": -95.42,
+   "count": 176,
    "types": {
-    "Retail": 7,
+    "Industrial": 43,
+    "Retail": 110,
+    "Flex": 9,
+    "Office": 8,
+    "Specialty": 3,
+    "Flex (Neighborhood Center)": 1,
+    "Multifamily": 1,
+    "Office (Strip Center)": 1
+   }
+  },
+  {
+   "name": "West Houston / Addicks",
+   "lat": 29.83,
+   "lng": -95.65,
+   "count": 172,
+   "types": {
+    "Industrial": 62,
+    "Retail": 103,
+    "Flex": 3,
+    "Office": 3,
+    "Office (Strip Center)": 1
+   }
+  },
+  {
+   "name": "Southwest Houston / Westchase",
+   "lat": 29.7,
+   "lng": -95.55,
+   "count": 152,
+   "types": {
+    "Industrial": 147,
+    "Retail": 3,
     "Office (Neighborhood Center)": 1,
     "Flex": 1
    }
   },
   {
-   "name": "Sugar Land West (77479)",
-   "lat": 29.577,
-   "lng": -95.63,
-   "count": 9,
+   "name": "Downtown / Inner Loop",
+   "lat": 29.76,
+   "lng": -95.37,
+   "count": 137,
    "types": {
-    "Office": 2,
-    "Retail": 7
+    "Industrial": 115,
+    "Industrial (Strip Center)": 1,
+    "Industrial (Neighborhood Center)": 2,
+    "Retail": 19
    }
   },
   {
-   "name": "Memorial (77024)",
-   "lat": 29.775,
-   "lng": -95.525,
-   "count": 8,
+   "name": "Southeast Houston",
+   "lat": 29.66,
+   "lng": -95.3,
+   "count": 115,
    "types": {
-    "Office": 2,
-    "Retail": 6
+    "Industrial": 115
    }
   },
   {
-   "name": "Energy Corridor (77079)",
-   "lat": 29.775,
-   "lng": -95.6,
-   "count": 6,
+   "name": "Humble / Kingwood",
+   "lat": 29.99,
+   "lng": -95.26,
+   "count": 112,
    "types": {
+    "Industrial": 45,
+    "Retail": 59,
+    "Flex": 4,
+    "Specialty": 1,
     "Office": 2,
+    "Specialty (Community Center)": 1
+   }
+  },
+  {
+   "name": "Cypress",
+   "lat": 29.97,
+   "lng": -95.7,
+   "count": 107,
+   "types": {
+    "Industrial": 46,
+    "Retail": 51,
+    "Office (Community Center)": 1,
+    "Office": 4,
+    "Flex": 4,
+    "Specialty": 1
+   }
+  },
+  {
+   "name": "Pasadena / Deer Park",
+   "lat": 29.68,
+   "lng": -95.19,
+   "count": 71,
+   "types": {
+    "Industrial": 71
+   }
+  },
+  {
+   "name": "Richmond / Fulshear",
+   "lat": 29.62,
+   "lng": -95.77,
+   "count": 69,
+   "types": {
+    "Industrial": 6,
+    "Retail": 56,
+    "Office": 1,
+    "Specialty": 1,
+    "Flex": 5
+   }
+  },
+  {
+   "name": "Northeast Houston",
+   "lat": 29.82,
+   "lng": -95.25,
+   "count": 51,
+   "types": {
+    "Industrial": 47,
     "Retail": 4
    }
   },
   {
-   "name": "Alief (77083)",
-   "lat": 29.693,
-   "lng": -95.654,
-   "count": 5,
+   "name": "Tomball",
+   "lat": 30.1,
+   "lng": -95.62,
+   "count": 43,
    "types": {
-    "Retail": 3,
-    "Industrial": 2
+    "Industrial": 26,
+    "Industrial (Neighborhood Center)": 1,
+    "Retail": 12,
+    "Flex": 3,
+    "Flex (Neighborhood Center)": 1
    }
   },
   {
-   "name": "Sugar Land (77478)",
-   "lat": 29.612,
-   "lng": -95.625,
-   "count": 5,
+   "name": "Baytown",
+   "lat": 29.74,
+   "lng": -94.98,
+   "count": 40,
    "types": {
-    "Retail": 5
+    "Industrial": 40
+   }
+  },
+  {
+   "name": "Sugar Land",
+   "lat": 29.6,
+   "lng": -95.62,
+   "count": 40,
+   "types": {
+    "Industrial": 13,
+    "Office": 4,
+    "Retail": 20,
+    "Specialty": 2,
+    "Flex": 1
+   }
+  },
+  {
+   "name": "Stafford / Missouri City",
+   "lat": 29.62,
+   "lng": -95.55,
+   "count": 39,
+   "types": {
+    "Industrial": 39
+   }
+  },
+  {
+   "name": "La Porte",
+   "lat": 29.67,
+   "lng": -95.03,
+   "count": 38,
+   "types": {
+    "Industrial": 38
+   }
+  },
+  {
+   "name": "Brookshire / Waller",
+   "lat": 29.79,
+   "lng": -95.95,
+   "count": 23,
+   "types": {
+    "Industrial": 18,
+    "Retail": 3,
+    "Office": 1,
+    "Flex": 1
+   }
+  },
+  {
+   "name": "Pearland",
+   "lat": 29.56,
+   "lng": -95.29,
+   "count": 16,
+   "types": {
+    "Industrial": 16
+   }
+  },
+  {
+   "name": "Rosenberg",
+   "lat": 29.56,
+   "lng": -95.81,
+   "count": 16,
+   "types": {
+    "Industrial": 15,
+    "Industrial (Strip Center)": 1
+   }
+  },
+  {
+   "name": "Clear Lake / Webster",
+   "lat": 29.54,
+   "lng": -95.12,
+   "count": 9,
+   "types": {
+    "Industrial": 9
+   }
+  },
+  {
+   "name": "Channelview",
+   "lat": 29.78,
+   "lng": -95.12,
+   "count": 7,
+   "types": {
+    "Industrial": 7
    }
   }
  ]

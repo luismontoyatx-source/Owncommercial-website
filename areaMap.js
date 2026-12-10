@@ -22,6 +22,8 @@
       if(a.count<3||miles(pt[0],pt[1],a.lat,a.lng)>15)return;
       Object.keys(a.types||{}).forEach(function(k){
         if(!kinds||kinds.indexOf(k)>-1)n+=a.types[k];});});
+    var ai=document.getElementById("hf_area_info");
+    if(ai)ai.value="AREA SEARCHED: "+place+" ("+pt[0].toFixed(4)+", "+pt[1].toFixed(4)+")"+(kinds?" | Type filter: "+kinds.join("/"):"")+" | Spaces within 15 mi per our data: ~"+n;
     fb.style.display="block";
     if(n>=3&&(kinds||!t||!t.value)){
       var txt;

@@ -44,7 +44,14 @@ document.getElementById("leadForm").addEventListener("submit",async function(e){
 
   const payload = {
     fields: hubspotFields
-      .map(name => ({ name, value: (data.get(name) || "").toString().trim() }))
+      .map(name => {
+        let value = (data.get(name) || "").toString().trim();
+        if (name === "additional_notes") {
+          const info = (data.get("area_info") || "").toString().trim();
+          if (info) value = (value ? value + "\n\n" : "") + info;
+        }
+        return { name, value };
+      })
       .filter(field => field.value !== ""),
     context: {
       pageUri: window.location.href,
