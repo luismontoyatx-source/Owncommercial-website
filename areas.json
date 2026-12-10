@@ -30,11 +30,23 @@
    "lng": -95.42,
    "count": 443,
    "types": {
+    "Retail": 153,
     "Industrial": 217,
     "Flex": 63,
-    "Retail": 153,
     "Office": 5,
     "Specialty": 5
+   }
+  },
+  {
+   "name": "Downtown / Inner Loop",
+   "lat": 29.76,
+   "lng": -95.37,
+   "count": 392,
+   "types": {
+    "Retail": 274,
+    "Industrial": 115,
+    "Industrial (Strip Center)": 1,
+    "Industrial (Neighborhood Center)": 2
    }
   },
   {
@@ -69,6 +81,18 @@
     "Industrial (Strip Center)": 1,
     "Office": 8,
     "Flex (Strip Center)": 2
+   }
+  },
+  {
+   "name": "Southwest Houston / Westchase",
+   "lat": 29.7,
+   "lng": -95.55,
+   "count": 301,
+   "types": {
+    "Retail": 152,
+    "Industrial": 147,
+    "Office (Neighborhood Center)": 1,
+    "Flex": 1
    }
   },
   {
@@ -110,24 +134,22 @@
    }
   },
   {
-   "name": "Southwest Houston / Westchase",
-   "lat": 29.7,
-   "lng": -95.55,
-   "count": 251,
-   "types": {
-    "Retail": 102,
-    "Industrial": 147,
-    "Office (Neighborhood Center)": 1,
-    "Flex": 1
-   }
-  },
-  {
    "name": "Irving / Las Colinas / DFW Airport",
    "lat": 32.9,
    "lng": -96.98,
    "count": 200,
    "types": {
     "Industrial": 200
+   }
+  },
+  {
+   "name": "Southeast Houston",
+   "lat": 29.66,
+   "lng": -95.3,
+   "count": 192,
+   "types": {
+    "Industrial": 115,
+    "Retail": 77
    }
   },
   {
@@ -156,6 +178,30 @@
    }
   },
   {
+   "name": "Humble / Kingwood",
+   "lat": 29.99,
+   "lng": -95.26,
+   "count": 184,
+   "types": {
+    "Retail": 131,
+    "Industrial": 45,
+    "Flex": 4,
+    "Specialty": 1,
+    "Office": 2,
+    "Specialty (Community Center)": 1
+   }
+  },
+  {
+   "name": "Pasadena / Deer Park",
+   "lat": 29.68,
+   "lng": -95.19,
+   "count": 174,
+   "types": {
+    "Industrial": 71,
+    "Retail": 103
+   }
+  },
+  {
    "name": "Plano / Frisco / Denton",
    "lat": 33.05,
    "lng": -96.98,
@@ -175,15 +221,13 @@
    }
   },
   {
-   "name": "Downtown / Inner Loop",
-   "lat": 29.76,
-   "lng": -95.37,
-   "count": 137,
+   "name": "League City / Texas City",
+   "lat": 29.45,
+   "lng": -94.98,
+   "count": 134,
    "types": {
-    "Industrial": 115,
-    "Industrial (Strip Center)": 1,
-    "Industrial (Neighborhood Center)": 2,
-    "Retail": 19
+    "Industrial": 28,
+    "Retail": 106
    }
   },
   {
@@ -194,29 +238,6 @@
    "types": {
     "Retail": 85,
     "Industrial": 39
-   }
-  },
-  {
-   "name": "Southeast Houston",
-   "lat": 29.66,
-   "lng": -95.3,
-   "count": 115,
-   "types": {
-    "Industrial": 115
-   }
-  },
-  {
-   "name": "Humble / Kingwood",
-   "lat": 29.99,
-   "lng": -95.26,
-   "count": 112,
-   "types": {
-    "Industrial": 45,
-    "Retail": 59,
-    "Flex": 4,
-    "Specialty": 1,
-    "Office": 2,
-    "Specialty (Community Center)": 1
    }
   },
   {
@@ -250,10 +271,21 @@
    "name": "Conroe / Magnolia",
    "lat": 30.25,
    "lng": -95.47,
-   "count": 102,
+   "count": 103,
    "types": {
+    "Retail": 1,
     "Industrial": 101,
     "Industrial (Strip Center)": 1
+   }
+  },
+  {
+   "name": "Northeast Houston",
+   "lat": 29.82,
+   "lng": -95.25,
+   "count": 96,
+   "types": {
+    "Industrial": 47,
+    "Retail": 49
    }
   },
   {
@@ -263,6 +295,27 @@
    "count": 96,
    "types": {
     "Industrial": 96
+   }
+  },
+  {
+   "name": "Pearland",
+   "lat": 29.56,
+   "lng": -95.29,
+   "count": 94,
+   "types": {
+    "Industrial": 18,
+    "Industrial (Neighborhood Center)": 1,
+    "Retail": 75
+   }
+  },
+  {
+   "name": "Clear Lake / Webster",
+   "lat": 29.54,
+   "lng": -95.12,
+   "count": 94,
+   "types": {
+    "Industrial": 9,
+    "Retail": 85
    }
   },
   {
@@ -312,35 +365,6 @@
    }
   },
   {
-   "name": "Pasadena / Deer Park",
-   "lat": 29.68,
-   "lng": -95.19,
-   "count": 71,
-   "types": {
-    "Industrial": 71
-   }
-  },
-  {
-   "name": "Pearland",
-   "lat": 29.56,
-   "lng": -95.29,
-   "count": 67,
-   "types": {
-    "Industrial": 16,
-    "Retail": 51
-   }
-  },
-  {
-   "name": "Northeast Houston",
-   "lat": 29.82,
-   "lng": -95.25,
-   "count": 51,
-   "types": {
-    "Industrial": 47,
-    "Retail": 4
-   }
-  },
-  {
    "name": "Rosenberg",
    "lat": 29.56,
    "lng": -95.81,
@@ -355,9 +379,20 @@
    "name": "Baytown",
    "lat": 29.74,
    "lng": -94.98,
-   "count": 40,
+   "count": 42,
    "types": {
-    "Industrial": 40
+    "Industrial": 40,
+    "Retail": 2
+   }
+  },
+  {
+   "name": "La Porte",
+   "lat": 29.67,
+   "lng": -95.03,
+   "count": 42,
+   "types": {
+    "Industrial": 38,
+    "Retail": 4
    }
   },
   {
@@ -367,15 +402,6 @@
    "count": 39,
    "types": {
     "Industrial": 39
-   }
-  },
-  {
-   "name": "La Porte",
-   "lat": 29.67,
-   "lng": -95.03,
-   "count": 38,
-   "types": {
-    "Industrial": 38
    }
   },
   {
@@ -391,10 +417,10 @@
    "name": "Alvin / Manvel / Rosharon",
    "lat": 29.45,
    "lng": -95.35,
-   "count": 27,
+   "count": 28,
    "types": {
     "Industrial": 10,
-    "Retail": 17
+    "Retail": 18
    }
   },
   {
@@ -410,30 +436,13 @@
    }
   },
   {
-   "name": "League City / Texas City",
-   "lat": 29.45,
-   "lng": -94.98,
-   "count": 22,
-   "types": {
-    "Industrial": 22
-   }
-  },
-  {
-   "name": "Clear Lake / Webster",
-   "lat": 29.54,
-   "lng": -95.12,
-   "count": 9,
-   "types": {
-    "Industrial": 9
-   }
-  },
-  {
    "name": "Channelview",
    "lat": 29.78,
    "lng": -95.12,
-   "count": 7,
+   "count": 8,
    "types": {
-    "Industrial": 7
+    "Industrial": 7,
+    "Retail": 1
    }
   },
   {
