@@ -7,6 +7,7 @@
 <meta name="description" content="Available commercial properties and market information from Luis Montoya, Houston commercial real estate advisor.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 .lst-bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
 .lst-bar button{background:#0b1220;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:14px}
@@ -51,6 +52,8 @@
   <p class="eyebrow" data-en="Available Properties" data-es="Propiedades Disponibles">Available Properties</p>
   <h1 data-en="Commercial listings and market info." data-es="Propiedades comerciales e información del mercado.">Commercial listings and market info.</h1>
   <p class="sub" data-en="Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it." data-es="Propiedades disponibles ahora, además de folletos y actualizaciones del mercado. ¿No ve lo que necesita? Díganos y lo buscaremos.">Properties available now, plus flyers and market updates. Don't see what you need? Tell us and we'll search for it.</p>
+  <div id="availMap" style="height:380px;border-radius:18px;border:1px solid var(--line);margin:24px 0 6px"></div>
+  <p class="fine" id="availNote"></p>
   <div class="lst-bar" id="filters"></div>
   <div class="lst-grid" id="listings"></div>
   <div class="card lst-empty" id="empty" style="display:none">
@@ -73,6 +76,8 @@
   </div>
 </section>
 <footer>© <span id="year"></span> OwnCommercial.ai.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="listings.js"></script>
+<script src="areaBubbles.js"></script>
 </body>
 </html>
