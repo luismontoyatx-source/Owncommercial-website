@@ -7,6 +7,7 @@
 <meta name="description" content="Own commercial property in Houston? Tell us about it and get a call back about selling.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -60,6 +61,16 @@
     </div>
 
     <div class="form-block">
+      <h3 data-en="Property Location" data-es="Ubicación de la Propiedad">Property Location</h3>
+      <p class="fine" data-en="Type the address above and the map will show the location. You can switch to satellite view." data-es="Escriba la dirección arriba y el mapa mostrará la ubicación. Puede cambiar a vista satelital.">Type the address above and the map will show the location. You can switch to satellite view.</p>
+      <div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap">
+        <button type="button" class="submit" id="mapShow" style="margin:0;padding:12px 18px" data-en="Show on Map" data-es="Ver en Mapa">Show on Map</button>
+        <button type="button" class="submit" id="mapToggle" style="margin:0;padding:12px 18px;background:#1e293b" data-en="Satellite View" data-es="Vista Satelital">Satellite View</button>
+      </div>
+      <div id="mapWrap"><div id="map" style="height:360px;border-radius:16px;border:1px solid var(--line)"></div><p class="fine" id="mapMsg"></p></div>
+    </div>
+
+    <div class="form-block">
       <h3 data-en="2. Anything Else We Should Know?" data-es="2. ¿Algo Más que Debamos Saber?">2. Anything Else We Should Know?</h3>
       <textarea name="owner_notes" rows="4" placeholder="Tenants, lease terms, loan payoff, condition, why you're selling..."></textarea>
     </div>
@@ -95,6 +106,7 @@
 </section>
 
 <footer>© <span id="year"></span> OwnCommercial.ai.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="sell.js"></script>
 </body>
 </html>

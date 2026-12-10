@@ -64,20 +64,40 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
   }finally{btn.disabled=false;}
 });
 
-// Map preview (Google Maps embed, no API key needed)
+// Map preview (Leaflet + OpenStreetMap / Esri satellite, no API key)
 (function(){
+  if(typeof L==="undefined"){document.getElementById("mapMsg").textContent="Map could not load. Please refresh the page.";return;}
   const f=document.getElementById("sellForm");
-  const wrap=document.getElementById("mapWrap"), frame=document.getElementById("mapFrame");
-  let sat=false, timer;
-  function update(){
+  const wrap=document.getElementById("mapWrap"), msg=document.getElementById("mapMsg");
+  let sat=false,timer,last="",marker;
+  const map=L.map("map").setView([29.76,-95.37],10);
+  const street=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  const aerial=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri"});
+  street.addTo(map);
+  setTimeout(()=>map.invalidateSize(),300);
+  async function update(){
     const q=[f.street_address.value,f.preferred_area.value].map(v=>v.trim()).filter(Boolean).join(", ");
-    if(!q){wrap.style.display="none";return;}
-    wrap.style.display="block";
-    frame.src="https://www.google.com/maps?q="+encodeURIComponent(q+", TX")+"&z=17&output=embed"+(sat?"&t=k":"");
+    map.invalidateSize();
+    if(!q)return;
+    if(q!==last){
+      last=q;msg.textContent="Searching...";
+      try{
+        const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q));
+        const d=await r.json();
+        if(!d.length){msg.textContent="Address not found yet. Add the city or check the spelling.";return;}
+        const pt=[+d[0].lat,+d[0].lon];
+        map.setView(pt,d[0].type==="city"||d[0].addresstype==="city"?12:17);
+        if(marker)marker.setLatLng(pt);else marker=L.marker(pt).addTo(map);
+        msg.textContent=d[0].display_name;
+      }catch(e){msg.textContent="Map lookup unavailable right now. You can still submit the form.";}
+    }
   }
-  function later(){clearTimeout(timer);timer=setTimeout(update,900);}
+  function later(){clearTimeout(timer);timer=setTimeout(update,1000);}
   f.street_address.addEventListener("input",later);
   f.preferred_area.addEventListener("input",later);
-  document.getElementById("mapShow").addEventListener("click",update);
-  document.getElementById("mapToggle").addEventListener("click",()=>{sat=!sat;update();});
+  document.getElementById("mapShow").addEventListener("click",()=>{last="";update();});
+  document.getElementById("mapToggle").addEventListener("click",()=>{
+    sat=!sat;
+    if(sat){map.removeLayer(street);aerial.addTo(map);}else{map.removeLayer(aerial);street.addTo(map);}
+  });
 })();
