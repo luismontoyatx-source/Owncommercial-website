@@ -45,10 +45,7 @@
       <div class="grid">
         <div><label><span data-en="Property Type" data-es="Tipo de Propiedad">Property Type</span> *</label>
           <select name="property_type" required><option value="">Select one</option><option>Office</option><option>Industrial / Warehouse</option><option>Retail</option><option>Land</option></select></div>
-        <div><label><span data-en="City / Area" data-es="Ciudad / Zona">City / Area</span> *</label>
-          <input name="preferred_area" required placeholder="e.g. Houston, Katy, Pasadena"></div>
-        <div><label data-en="Street Address" data-es="Dirección">Street Address</label>
-          <input name="street_address" placeholder="123 Main St"></div>
+        <div style="grid-column:1/-1"><label><span data-en="Property Address" data-es="Dirección de la Propiedad">Property Address</span> *</label><input name="street_address" id="addr" required placeholder="123 Main St, Houston, TX 77002" autocomplete="street-address"></div>
         <div><label data-en="Approx. Size (sq ft or acres)" data-es="Tamaño Aprox. (pies² o acres)">Approx. Size (sq ft or acres)</label>
           <input name="size" placeholder="e.g. 12,000 sq ft"></div>
         <div><label data-en="Current Use / Occupancy" data-es="Uso / Ocupación Actual">Current Use / Occupancy</label>
@@ -62,7 +59,7 @@
 
     <div class="form-block">
       <h3 data-en="Property Location" data-es="Ubicación de la Propiedad">Property Location</h3>
-      <p class="fine" data-en="Type the address above and the map will show the location. You can switch to satellite view." data-es="Escriba la dirección arriba y el mapa mostrará la ubicación. Puede cambiar a vista satelital.">Type the address above and the map will show the location. You can switch to satellite view.</p>
+      <p class="fine" data-en="Enter the full address above and the map will show the location. You can switch to satellite view." data-es="Escriba la dirección arriba y el mapa mostrará la ubicación. Puede cambiar a vista satelital.">Enter the full address above and the map will show the location. You can switch to satellite view.</p>
       <div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap">
         <button type="button" class="submit" id="mapShow" style="margin:0;padding:12px 18px" data-en="Show on Map" data-es="Ver en Mapa">Show on Map</button>
         <button type="button" class="submit" id="mapToggle" style="margin:0;padding:12px 18px;background:#1e293b" data-en="Satellite View" data-es="Vista Satelital">Satellite View</button>

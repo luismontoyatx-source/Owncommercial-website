@@ -27,8 +27,7 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
   // Extra seller details have no HubSpot property, so they ride in additional_notes.
   const notes=[
     "SELLER INQUIRY",
-    g("street_address")&&"Address: "+g("street_address"),
-    g("size")&&"Size: "+g("size"),
+        g("size")&&"Size: "+g("size"),
     g("occupancy")&&"Occupancy: "+g("occupancy"),
     g("budget")&&"Asking price range: "+g("budget"),
     g("owner_notes")&&"Notes: "+g("owner_notes")
@@ -39,7 +38,7 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
     mobilephone:g("mobilephone"),company:g("company"),
     property_goal:"Sell Commercial Property",
     property_type:g("property_type"),
-    preferred_area:g("preferred_area"),
+    preferred_area:g("street_address"),
     timeline:g("timeline"),
     budget:g("budget"),
     additional_notes:notes
@@ -76,7 +75,7 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
   street.addTo(map);
   setTimeout(()=>map.invalidateSize(),300);
   async function update(){
-    const q=[f.street_address.value,f.preferred_area.value].map(v=>v.trim()).filter(Boolean).join(", ");
+    const q=f.street_address.value.trim();
     map.invalidateSize();
     if(!q)return;
     if(q!==last){
@@ -94,7 +93,6 @@ document.getElementById("sellForm").addEventListener("submit",async function(e){
   }
   function later(){clearTimeout(timer);timer=setTimeout(update,1000);}
   f.street_address.addEventListener("input",later);
-  f.preferred_area.addEventListener("input",later);
   document.getElementById("mapShow").addEventListener("click",()=>{last="";update();});
   document.getElementById("mapToggle").addEventListener("click",()=>{
     sat=!sat;
