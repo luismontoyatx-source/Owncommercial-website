@@ -1,4 +1,26 @@
-{"updated":"December 2026","areas":[
- {"name":"Richmond / Fulshear area","lat":29.62,"lng":-95.78,"count":20,"types":"Retail and storefront space"},
- {"name":"Sugar Land / Richmond area","lat":29.60,"lng":-95.66,"count":12,"types":"Flex and industrial space"}
-]}
+{
+ "updated": "December 2026",
+ "areas": [
+  {
+   "name": "Richmond / Fulshear area",
+   "lat": 29.62,
+   "lng": -95.78,
+   "count": 20,
+   "types": "Retail and storefront space",
+   "kinds": [
+    "Retail"
+   ]
+  },
+  {
+   "name": "Sugar Land / Richmond area",
+   "lat": 29.6,
+   "lng": -95.66,
+   "count": 12,
+   "types": "Flex and industrial space",
+   "kinds": [
+    "Flex",
+    "Industrial"
+   ]
+  }
+ ]
+}
