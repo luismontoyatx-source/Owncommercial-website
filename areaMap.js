@@ -13,18 +13,21 @@
     return 2*R*Math.asin(Math.sqrt(h));}
   function kindOf(t){t=(t||"").toLowerCase();
     if(t.indexOf("retail")>-1)return["Retail"];
+    if(t.indexOf("office")>-1)return["Office"];
     if(t.indexOf("industrial")>-1||t.indexOf("warehouse")>-1)return["Flex","Industrial"];
     return null;}
   function feedback(pt,place){
     var t=document.getElementById("hf_property_type"),kinds=kindOf(t&&t.value),n=0;
     areas.forEach(function(a){
       if(a.count<3||miles(pt[0],pt[1],a.lat,a.lng)>15)return;
-      if(kinds&&!a.kinds.some(function(k){return kinds.indexOf(k)>-1}))return;
-      n+=a.count;});
+      Object.keys(a.types||{}).forEach(function(k){
+        if(!kinds||kinds.indexOf(k)>-1)n+=a.types[k];});});
     fb.style.display="block";
     if(n>=3&&(kinds||!t||!t.value)){
-      var lo=Math.max(3,Math.floor(n/5)*5),hi=lo+5;
-      fb.textContent="Good news: we found roughly "+lo+"-"+hi+" available spaces near "+place+". Submit your request and we will send you the best matches.";
+      var txt;
+      if(n>=100){txt="more than "+Math.floor(n/50)*50;}
+      else{var st=n<30?5:10,lo=Math.max(3,Math.floor(n/st)*st);txt="roughly "+lo+"-"+(lo+st);}
+      fb.textContent="Good news: we found "+txt+" available spaces near "+place+". Submit your request and we will send you the best matches.";
     }else{
       fb.textContent="We will search current and upcoming opportunities near "+place+" and send you matches. Submit your request below.";
     }
