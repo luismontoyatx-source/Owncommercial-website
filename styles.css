@@ -28,3 +28,4 @@
 .b3d-continue{display:inline-block;margin-top:10px;background:#3B82F6;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
 
 footer .legal{margin-top:8px;font-size:13px;line-height:1.6}footer .legal a{color:var(--accent2);text-decoration:underline}
+@keyframes pulse{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}

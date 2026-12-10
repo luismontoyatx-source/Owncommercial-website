@@ -10,7 +10,7 @@ setLanguage("en");
   const list=document.getElementById("nwList"),note=document.getElementById("nwNote"),bar=document.getElementById("nwBar");
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safe=u=>/^https?:\/\//i.test(u)?u:"#";
-  let items=[],filter="all";
+  let items=[],filter="commercial";
   function ago(iso){
     const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));
     if(m<60)return m<=1?"Just now":m+" min ago";
@@ -26,8 +26,11 @@ setLanguage("en");
   }
   bar.addEventListener("click",e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;filter=f;
     bar.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.f===f));render();});
-  fetch("/api/news").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-    items=d.items||[];render();
-    note.textContent=items.length?"Updated "+new Date(d.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+". Sources: Commercial Observer, CRE Daily, GlobeSt, Connect CRE, The Real Deal, HousingWire, Inman.":"";
-  }).catch(()=>{list.innerHTML='<p class="fine">The news feed is unavailable right now. Please check back soon.</p>';});
+  function load(){
+    fetch("/api/news").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+      items=d.items||[];render();
+      note.textContent=items.length?"Updated "+new Date(d.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+". Refreshes automatically. Sources: Commercial Observer, CRE Daily, GlobeSt, Connect CRE, The Real Deal, HousingWire, Inman.":"";
+    }).catch(()=>{if(!items.length)list.innerHTML='<p class="fine">The news feed is unavailable right now. Please check back soon.</p>';});
+  }
+  load();setInterval(load,300000);
 })();
