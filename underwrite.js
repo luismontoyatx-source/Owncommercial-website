@@ -72,7 +72,7 @@ function underwrite(i,today){
   var sens=[];
   var base=target>0?target:(cap||0);
   if(base>0&&noi>0){[-1,-.5,0,.5,1].forEach(function(d){var c=base+d;if(c>0.5)sens.push({cap:c,value:noi/(c/100),psf:totalSf>0?noi/(c/100)/totalSf:null});});}
-  return {totalSf:totalSf,occSf:occSf,vacSf:vacSf,occPct:totalSf>0?occSf/totalSf*100:null,
+  return {pgi:pgi,potReimb:potReimb,totalSf:totalSf,occSf:occSf,vacSf:vacSf,occPct:totalSf>0?occSf/totalSf*100:null,
     inPlace:inPlace,vacPotential:vacPotential,gpr:gpr,reimb:reimb,other:other,credit:credit,egi:egi,
     taxes:taxes,ins:ins,cam:cam,util:util,pay:pay,mgmt:mgmt,opex:opex,noi:noi,reserves:reserves,noiAfter:noiAfter,
     expRatio:egi>0?opex/egi*100:null,
@@ -139,7 +139,49 @@ function rentRollFromCSV(text){
   }
   return out;
 }
-var API={num:num,pmt:pmt,quick:quick,underwrite:underwrite,opexEstimate:opexEstimate,BENCH:BENCH,parseCSV:parseCSV,rentRollFromCSV:rentRollFromCSV,normDate:normDate};
+
+function irr(flows){
+  var f=function(r){return flows.reduce(function(a,c,t){return a+c/Math.pow(1+r,t);},0);};
+  var lo=-0.99,hi=10,flo=f(lo),fhi=f(hi);
+  if(!(flo*fhi<0))return null;
+  for(var k=0;k<200;k++){var m=(lo+hi)/2,fm=f(m);if(Math.abs(fm)<1e-7)return m*100;if(flo*fm<0){hi=m;fhi=fm;}else{lo=m;flo=fm;}}
+  return (lo+hi)/2*100;
+}
+/* Multi-year pro forma. Year 1 values are in today's dollars at the start of the hold. */
+function proforma(i){
+  var sf=num(i.sf),hold=Math.max(1,Math.min(10,Math.round(num(i.hold))||5));
+  var gpi=num(i.gpi),vacPct=num(i.vacPct),other=num(i.other),opex1=num(i.opex),mgmtPct=num(i.mgmtPct),resPsf=num(i.resPsf),capex=num(i.capex);
+  var g=num(i.rentGrowth)/100,e=num(i.expGrowth)/100;
+  var price=num(i.price),ltv=num(i.ltv),rate=num(i.rate),amort=num(i.amort)||25,io=!!i.io,closing=num(i.closing),exitCap=num(i.exitCap),sell=num(i.sellCost);
+  var loan=price*ltv/100,monthly=pmt(loan,rate,amort,io),ds=monthly*12;
+  var r=rate/100/12,bal=loan,years=[];
+  var yr=function(t){ // t = 1-based
+    var gp=gpi*Math.pow(1+g,t-1),v=gp*vacPct/100,oth=other*Math.pow(1+g,t-1);
+    var egi=gp-v+oth,mgmt=egi*mgmtPct/100,ox=opex1*Math.pow(1+e,t-1)+mgmt,noi=egi-ox;
+    var res=(resPsf*sf+capex)*Math.pow(1+e,t-1);
+    return {gpi:gp,vac:v,other:oth,egi:egi,opex:ox,noi:noi,res:res,cfbd:noi-res};
+  };
+  for(var t=1;t<=hold;t++){
+    var y=yr(t);
+    for(var m=0;m<12;m++){var intr=bal*r;var prin=io?0:Math.max(0,monthly-intr);bal=Math.max(0,bal-prin);}
+    y.t=t;y.ds=ds;y.cf=y.cfbd-ds;y.dscr=ds>0?y.cfbd/ds:null;y.bal=bal;years.push(y);
+  }
+  var next=yr(hold+1),salePrice=exitCap>0?next.noi/(exitCap/100):0,saleCosts=salePrice*sell/100,payoff=years[hold-1].bal;
+  var netSale=salePrice-saleCosts-payoff,netSaleUnlev=salePrice-saleCosts;
+  var equity=price*(1-ltv/100)+price*closing/100,cost=price*(1+closing/100);
+  var lev=[-equity],unl=[-cost];
+  years.forEach(function(y,k){var last=k===hold-1;lev.push(y.cf+(last?netSale:0));unl.push(y.cfbd+(last?netSaleUnlev:0));});
+  var sumCF=years.reduce(function(a,y){return a+y.cf;},0);
+  return {years:years,hold:hold,loan:loan,ds:ds,equity:equity,salePrice:salePrice,saleCosts:saleCosts,payoff:payoff,netSale:netSale,
+    irr:price>0?irr(lev):null,irrUnlev:price>0?irr(unl):null,
+    multiple:equity>0?(sumCF+netSale)/equity:null,
+    avgCoc:equity>0?sumCF/hold/equity*100:null,
+    goingInCap:price>0?years[0].noi/price*100:null,
+    yoc:cost>0?years[0].noi/cost*100:null,
+    profit:sumCF+netSale-equity};
+}
+
+var API={irr:irr,proforma:proforma,num:num,pmt:pmt,quick:quick,underwrite:underwrite,opexEstimate:opexEstimate,BENCH:BENCH,parseCSV:parseCSV,rentRollFromCSV:rentRollFromCSV,normDate:normDate};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;
 root.UW=API;
 })(typeof window!=="undefined"?window:globalThis);
@@ -259,6 +301,48 @@ document.querySelectorAll("#tab-full .uin").forEach(function(e){e.addEventListen
 $("u_print").addEventListener("click",function(){window.print();});
 addRow();uRun();
 
+
+/* ---- Pro forma ---- */
+var proLast=null;
+function pRun(){
+  var g=function(id){return $(id).value;};
+  var r=UW.proforma({sf:g("p_sf"),hold:g("p_hold"),gpi:g("p_gpi"),vacPct:g("p_vac"),other:g("p_other"),opex:g("p_opex"),mgmtPct:g("p_mgmt"),resPsf:g("p_res"),capex:g("p_capex"),
+    rentGrowth:g("p_rg"),expGrowth:g("p_eg"),price:g("p_price"),ltv:g("p_ltv"),rate:g("p_rate"),amort:g("p_amort"),io:$("p_io").checked,closing:g("p_closing"),exitCap:g("p_exit"),sellCost:g("p_sell")});
+  proLast=r;
+  set("p_irr",r.irr==null?"-":pct(r.irr,1));set("p_mult",r.multiple==null?"-":x2(r.multiple));
+  var M=[["Unlevered IRR (no loan)",r.irrUnlev==null?"-":pct(r.irrUnlev,1)],["Going-in cap rate (Year 1 NOI / price)",pct(r.goingInCap)],["Yield on cost (incl. closing)",pct(r.yoc)],["Average cash-on-cash",pct(r.avgCoc)],["Equity invested",usd(r.equity)],["Loan amount",usd(r.loan)],
+    ["Sale price (Year "+r.hold+", next-year NOI / exit cap)",usd(r.salePrice)],["Selling costs",usd(-r.saleCosts)],["Loan payoff",usd(-r.payoff)],["Net sale proceeds",usd(r.netSale)],["Total profit over hold",usd(r.profit)]];
+  var mh=$("p_metrics");mh.innerHTML="";
+  M.forEach(function(x,k){var d=document.createElement("div");d.className="row"+(k===9?" tot":"");var a=document.createElement("span");a.textContent=x[0];var b=document.createElement("b");b.textContent=x[1];d.appendChild(a);d.appendChild(b);mh.appendChild(d);});
+  var fl=[];
+  if(r.years.some(function(y){return y.dscr!=null&&y.dscr<1.2;}))fl.push("DSCR falls below 1.20x in at least one year. Most lenders want 1.20x to 1.35x or more.");
+  if(r.years.some(function(y){return y.cf<0;}))fl.push("Cash flow after debt is negative in at least one year. You would need to cover the shortfall.");
+  if(r.goingInCap!=null&&N($("p_exit").value)>0&&N($("p_exit").value)<r.goingInCap)fl.push("The exit cap rate is lower than the going-in cap rate. That assumes values rise, which is an aggressive assumption.");
+  if(N($("p_rg").value)>N($("p_eg").value)+2)fl.push("Income growth is more than 2 points above expense growth. Check that this is realistic for your leases.");
+  $("p_flags").innerHTML="";fl.forEach(function(f){var li=document.createElement("li");li.textContent=f;$("p_flags").appendChild(li);});$("p_warn").hidden=!fl.length;
+  var T=$("p_table");T.innerHTML="";
+  var lines=[["Gross potential income","gpi",1],["Vacancy and credit loss","vac",-1],["Other income","other",1],["Effective gross income","egi",1,1],["Operating expenses","opex",-1],["Net operating income","noi",1,1],["Reserves, leasing and capex","res",-1],["Cash flow before debt","cfbd",1,1],["Debt service","ds",-1],["Cash flow after debt","cf",1,1],["DSCR","dscr",0],["Loan balance (end of year)","bal",1]];
+  var hr=document.createElement("tr");var th=document.createElement("th");th.textContent="Year";hr.appendChild(th);
+  r.years.forEach(function(y){var t=document.createElement("th");t.textContent=y.t;hr.appendChild(t);});T.appendChild(hr);
+  lines.forEach(function(L){var tr=document.createElement("tr");if(L[3])tr.className="tot";var td=document.createElement("td");td.textContent=L[0];tr.appendChild(td);
+    r.years.forEach(function(y){var c=document.createElement("td");var v=y[L[1]];c.textContent=L[1]==="dscr"?x2(v):usd(L[2]<0?-v:v);tr.appendChild(c);});T.appendChild(tr);});
+}
+document.querySelectorAll(".pin").forEach(function(e){e.addEventListener("input",pRun);e.addEventListener("change",pRun);});
+$("p_print").addEventListener("click",function(){window.print();});
+$("p_pull").addEventListener("click",function(){
+  var r=last;if(!r||!(r.totalSf>0)){alert("Add your rent roll in the Full underwriting tab first.");return;}
+  var potTotal=r.gpr+r.potReimb,lost=r.vacPotential+(r.potReimb-r.reimb)+r.credit;
+  var set2=function(id,v){$(id).value=v;};
+  set2("p_gpi",Math.round(r.gpr+r.potReimb));set2("p_other",Math.round(r.other));
+  set2("p_vac",potTotal>0?(lost/potTotal*100).toFixed(3):0);
+  set2("p_opex",Math.round(r.taxes+r.ins+r.cam+r.util+r.pay));set2("p_mgmt",$("u_mgmt").value);
+  set2("p_sf",r.totalSf);set2("p_res",$("u_res").value);
+  ["price","ltv","rate","amort","closing"].forEach(function(k){if($("u_"+k).value!=="")set2("p_"+k,$("u_"+k).value);});
+  if($("u_target").value)set2("p_exit",$("u_target").value);
+  $("p_io").checked=$("u_io").checked;pRun();
+});
+pRun();
+
 /* ---- Lead capture ---- */
 var HS="https://api.hsforms.com/submissions/v3/integration/submit/243150086/b96255f0-f5d9-4d6b-89da-855d32642640";
 $("leadForm").addEventListener("submit",async function(e){
@@ -266,6 +350,7 @@ $("leadForm").addEventListener("submit",async function(e){
   var g=function(n){return (f.elements[n].value||"").trim();};
   var r=last,lines=["UNDERWRITING TOOL SUBMISSION"];
   if(r&&r.totalSf>0){lines.push("Building: "+r.totalSf.toLocaleString()+" SF, occupancy "+pct(r.occPct,1),"NOI: "+usd(r.noi)+" | Price: "+usd(r.price)+" | Cap rate: "+pct(r.capRate),"DSCR: "+x2(r.dscr)+" | Cash-on-cash: "+pct(r.coc)+" | Expense ratio: "+pct(r.expRatio,1));}
+  if(proLast&&!$("tab-pro").hidden&&proLast.irr!=null)lines.push("PRO FORMA ("+proLast.hold+"-yr hold): Levered IRR "+pct(proLast.irr,1)+", equity multiple "+x2(proLast.multiple)+", exit cap "+$("p_exit").value+"%");
   if(g("message"))lines.push("Message: "+g("message"));
   var v={firstname:g("firstname"),lastname:g("lastname"),email:g("email"),mobilephone:g("phone"),additional_notes:lines.join("\n")};
   var payload={fields:Object.keys(v).filter(function(k){return v[k]!=="";}).map(function(k){return{name:k,value:v[k]};}),context:{pageUri:location.href,pageName:document.title}};

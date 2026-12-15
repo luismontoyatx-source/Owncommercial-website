@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOI, Cap Rate and Underwriting Tools | OwnCommercial.ai</title>
+<title>NOI, Cap Rate, Underwriting and Pro Forma Tools | OwnCommercial.ai</title>
 <meta name="description" content="Free commercial real estate tools: calculate NOI and cap rate, estimate operating expenses, or enter a rent roll and expenses to get a full underwriting with DSCR, cash-on-cash and value.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
@@ -24,7 +24,7 @@ h3{margin:0 0 14px}
 .tblwrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
-td{padding:4px}
+td{padding:4px}#p_table td,#p_table th{text-align:right;padding:9px 10px;white-space:nowrap}#p_table td:first-child,#p_table th:first-child{text-align:left;position:sticky;left:0;background:#111827}#p_table tr.tot td{font-weight:900;color:#fff}#p_table td{border-bottom:1px solid var(--line)}
 td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
 td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
 .x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
@@ -33,7 +33,7 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
 .warn li{margin:6px 0;color:#fde68a;font-size:14px}
 .section-gap{margin-top:26px}
 @media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
-@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab{display:block!important}#tab-quick,#tab-opex{display:none!important}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab:not([hidden]){display:block}#tab-quick,#tab-opex{display:none!important}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
 <script>
@@ -58,13 +58,14 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
 
 <section class="section" id="uwApp">
   <p class="eyebrow">Investor Tools</p>
-  <h1>NOI, cap rate and underwriting</h1>
-  <p class="sub">Run the numbers on a commercial property in minutes. Calculate NOI and cap rate, estimate operating expenses, or enter a rent roll with taxes and insurance to get a full underwriting. Everything runs in your browser. Nothing is saved or sent unless you choose to contact Luis.</p>
+  <h1>NOI, cap rate, underwriting and pro forma</h1>
+  <p class="sub">Run the numbers on a commercial property in minutes. Calculate NOI and cap rate, estimate operating expenses, enter a rent roll with taxes and insurance to get a full underwriting, or project the next 1 to 10 years with a pro forma. Everything runs in your browser. Nothing is saved or sent unless you choose to contact Luis.</p>
 
   <div class="tabs noprint">
     <button class="tabbtn on" data-tab="tab-quick" type="button">Quick NOI and cap rate</button>
     <button class="tabbtn" data-tab="tab-opex" type="button">Estimate operating expenses</button>
     <button class="tabbtn" data-tab="tab-full" type="button">Full underwriting (rent roll)</button>
+    <button class="tabbtn" data-tab="tab-pro" type="button">Pro forma (multi-year)</button>
   </div>
 
   <!-- QUICK -->
@@ -192,6 +193,58 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
         </div>
         <button type="button" class="cta noprint" id="u_print">Print or save as PDF</button>
       </div>
+    </div>
+  </div>
+
+  <!-- PRO FORMA -->
+  <div class="tab" id="tab-pro" hidden>
+    <div class="form-block" style="margin-bottom:24px">
+      <h3>Pro forma: project the next 1 to 10 years</h3>
+      <p class="fine" style="margin-top:0">Projects income, expenses, NOI, debt service and cash flow year by year, then a sale at the end to give IRR and equity multiple. Start by pulling your numbers from the full underwriting, or type them in.</p>
+      <button type="button" class="btn2 noprint" id="p_pull">Pull from my full underwriting</button>
+    </div>
+    <div class="two">
+      <div class="form-block">
+        <h3>Year 1 income and expenses</h3>
+        <div class="stack g2">
+          <div><label for="p_gpi">Gross potential income ($)</label><input class="pin" id="p_gpi" type="number" inputmode="decimal" value="300000" min="0"><div class="hint">Rent plus reimbursements if 100% leased.</div></div>
+          <div><label for="p_vac">Vacancy and credit loss (%)</label><input class="pin" id="p_vac" type="number" inputmode="decimal" value="7" min="0" max="100" step="0.5"></div>
+          <div><label for="p_other">Other income ($)</label><input class="pin" id="p_other" type="number" inputmode="decimal" value="0" min="0"></div>
+          <div><label for="p_opex">Operating expenses before management ($)</label><input class="pin" id="p_opex" type="number" inputmode="decimal" value="80000" min="0"><div class="hint">Taxes, insurance, repairs, utilities, payroll.</div></div>
+          <div><label for="p_mgmt">Management fee (% of income)</label><input class="pin" id="p_mgmt" type="number" inputmode="decimal" value="4" min="0" step="0.5"></div>
+          <div><label for="p_sf">Building size (SF)</label><input class="pin" id="p_sf" type="number" inputmode="decimal" value="10000" min="0"></div>
+          <div><label for="p_res">Reserves ($/SF/yr)</label><input class="pin" id="p_res" type="number" inputmode="decimal" value="0.15" min="0" step="0.05"></div>
+          <div><label for="p_capex">Leasing costs and capex ($/yr)</label><input class="pin" id="p_capex" type="number" inputmode="decimal" value="10000" min="0"><div class="hint">Tenant improvements, commissions, roof, paving.</div></div>
+        </div>
+        <h3 style="margin-top:22px">Growth and exit</h3>
+        <div class="stack g2">
+          <div><label for="p_rg">Income growth per year (%)</label><input class="pin" id="p_rg" type="number" inputmode="decimal" value="3" step="0.25"></div>
+          <div><label for="p_eg">Expense growth per year (%)</label><input class="pin" id="p_eg" type="number" inputmode="decimal" value="2.5" step="0.25"></div>
+          <div><label for="p_hold">Hold period (years, 1 to 10)</label><input class="pin" id="p_hold" type="number" inputmode="decimal" value="5" min="1" max="10"></div>
+          <div><label for="p_exit">Exit cap rate (%)</label><input class="pin" id="p_exit" type="number" inputmode="decimal" value="7" min="0" step="0.05"><div class="hint">Applied to the next year's NOI. Many investors use a rate a bit above the going-in cap.</div></div>
+          <div><label for="p_sell">Selling costs (% of sale price)</label><input class="pin" id="p_sell" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
+        </div>
+        <h3 style="margin-top:22px">Purchase and financing</h3>
+        <div class="stack g2">
+          <div><label for="p_price">Purchase price ($)</label><input class="pin" id="p_price" type="number" inputmode="decimal" value="3000000" min="0"></div>
+          <div><label for="p_closing">Closing costs (% of price)</label><input class="pin" id="p_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
+          <div><label for="p_ltv">Loan to value (%)</label><input class="pin" id="p_ltv" type="number" inputmode="decimal" value="65" min="0" max="100"></div>
+          <div><label for="p_rate">Interest rate (%)</label><input class="pin" id="p_rate" type="number" inputmode="decimal" value="7" min="0" step="0.05"></div>
+          <div><label for="p_amort">Amortization (years)</label><input class="pin" id="p_amort" type="number" inputmode="decimal" value="25" min="1" max="40"></div>
+        </div>
+        <label style="margin-top:14px;display:flex;gap:10px;align-items:center"><input class="pin" id="p_io" type="checkbox" style="width:auto"> Interest-only loan</label>
+      </div>
+      <div class="card res">
+        <div class="kpis"><div><div class="fine">Levered IRR</div><div class="big" id="p_irr">-</div></div><div><div class="fine">Equity multiple</div><div class="big" id="p_mult">-</div></div></div>
+        <div id="p_metrics"></div>
+        <div id="p_warn" class="warn" hidden><b>Worth a closer look</b><ul id="p_flags" style="margin:8px 0 0;padding-left:18px"></ul></div>
+        <button type="button" class="cta noprint" id="p_print">Print or save as PDF</button>
+      </div>
+    </div>
+    <div class="card section-gap">
+      <h3>Year-by-year projection</h3>
+      <div class="tblwrap"><table id="p_table"></table></div>
+      <p class="fine" style="margin:14px 0 0">Projections are hypothetical and rest on the growth, vacancy and exit assumptions you enter. Actual results can be very different. Leases, tenant turnover, rates and the market will change the outcome.</p>
     </div>
   </div>
 
