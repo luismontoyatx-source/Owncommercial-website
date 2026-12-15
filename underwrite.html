@@ -61,6 +61,23 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
   <h1>NOI, cap rate, underwriting and pro forma</h1>
   <p class="sub">Run the numbers on a commercial property in minutes. Calculate NOI and cap rate, estimate operating expenses, enter a rent roll with taxes and insurance to get a full underwriting, or project the next 1 to 10 years with a pro forma. Everything runs in your browser. Nothing is saved or sent unless you choose to contact Luis.</p>
 
+  <div class="card noprint" id="mkt" style="margin-top:22px;padding:18px 22px">
+    <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-wrap:wrap;gap:26px">
+        <div><div class="fine">10-year Treasury</div><b style="font-size:22px;color:var(--accent2)" id="m_ten">-</b></div>
+        <div><div class="fine">SOFR</div><b style="font-size:22px;color:var(--accent2)" id="m_sofr">-</b></div>
+        <div><div class="fine">Prime rate</div><b style="font-size:22px;color:var(--accent2)" id="m_prime">-</b></div>
+        <div><div class="fine">Estimated loan rate</div><b style="font-size:22px;color:#fff" id="m_suggest">-</b></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-end">
+        <div><label for="m_spread" style="font-size:12px;margin-bottom:4px">Lender spread over 10-yr (%)</label><input id="m_spread" type="number" step="0.05" value="2.25" style="width:120px;padding:10px"></div>
+        <button type="button" class="btn2" id="m_apply" style="margin:0">Use this rate</button>
+      </div>
+    </div>
+    <p class="fine" style="margin:10px 0 0" id="m_asof">Loading current rates...</p>
+    <p class="fine" style="margin:4px 0 0">Interest rate fields start at the 10-year Treasury plus the spread above, a rough stand-in for a fixed-rate commercial loan. Your lender's actual quote will differ with the property, leverage and loan type. Cap rates, rents and expenses are not live market data: enter your own or the seller's.</p>
+  </div>
+
   <div class="tabs noprint">
     <button class="tabbtn on" data-tab="tab-quick" type="button">Quick NOI and cap rate</button>
     <button class="tabbtn" data-tab="tab-opex" type="button">Estimate operating expenses</button>
@@ -153,10 +170,10 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
       <div class="form-block">
         <h3>2. Expenses (annual $)</h3>
         <div class="stack g2">
-          <div><label for="u_taxes">Property taxes</label><input class="uin" id="u_taxes" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_taxes">Property taxes</label><input class="uin" id="u_taxes" type="number" inputmode="decimal" min="0"><div class="hint">Texas reassesses on market value, so a sale can raise taxes. Use the rate times your purchase price, not the seller's old bill.</div></div>
           <div><label for="u_ins">Insurance</label><input class="uin" id="u_ins" type="number" inputmode="decimal" min="0"></div>
           <div><label for="u_cam">Repairs, maintenance, CAM</label><input class="uin" id="u_cam" type="number" inputmode="decimal" min="0"></div>
-          <div><label for="u_util">Utilities</label><input class="uin" id="u_util" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_util">Utilities</label><input class="uin" id="u_util" type="number" inputmode="decimal" min="0"><div class="hint">Owner-paid only. Not billed back to tenants here.</div></div>
           <div><label for="u_pay">Payroll, admin, other</label><input class="uin" id="u_pay" type="number" inputmode="decimal" min="0"></div>
           <div><label for="u_mgmt">Management fee (% of EGI)</label><input class="uin" id="u_mgmt" type="number" inputmode="decimal" value="4" min="0" step="0.5"></div>
           <div><label for="u_res">Reserves ($/SF/yr)</label><input class="uin" id="u_res" type="number" inputmode="decimal" value="0.15" min="0" step="0.05"></div>
@@ -171,7 +188,7 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
           <div><label for="u_ltv">Loan to value (%)</label><input class="uin" id="u_ltv" type="number" inputmode="decimal" value="65" min="0" max="100"></div>
           <div><label for="u_rate">Interest rate (%)</label><input class="uin" id="u_rate" type="number" inputmode="decimal" value="7" min="0" step="0.05"><div class="hint">Use a current lender quote.</div></div>
           <div><label for="u_amort">Amortization (years)</label><input class="uin" id="u_amort" type="number" inputmode="decimal" value="25" min="1" max="40"></div>
-          <div><label for="u_closing">Closing costs (% of price)</label><input class="uin" id="u_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
+          <div><label for="u_closing">Closing costs and loan fees (% of price)</label><input class="uin" id="u_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
         </div>
         <label style="margin-top:14px;display:flex;gap:10px;align-items:center"><input class="uin" id="u_io" type="checkbox" style="width:auto"> Interest-only loan</label>
       </div>
@@ -207,8 +224,9 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
       <div class="form-block">
         <h3>Year 1 income and expenses</h3>
         <div class="stack g2">
-          <div><label for="p_gpi">Gross potential income ($)</label><input class="pin" id="p_gpi" type="number" inputmode="decimal" value="300000" min="0"><div class="hint">Rent plus reimbursements if 100% leased.</div></div>
-          <div><label for="p_vac">Vacancy and credit loss (%)</label><input class="pin" id="p_vac" type="number" inputmode="decimal" value="7" min="0" max="100" step="0.5"></div>
+          <div><label for="p_gpi">Gross potential rent ($)</label><input class="pin" id="p_gpi" type="number" inputmode="decimal" value="260000" min="0"><div class="hint">Base rent if 100% leased.</div></div>
+          <div><label for="p_reimb">Expense reimbursements ($)</label><input class="pin" id="p_reimb" type="number" inputmode="decimal" value="40000" min="0"><div class="hint">Tenant share of taxes, insurance, CAM if 100% leased. Grows with expenses.</div></div>
+          <div><label for="p_vac">Vacancy and credit loss (% of rent and reimbursements)</label><input class="pin" id="p_vac" type="number" inputmode="decimal" value="7" min="0" max="100" step="0.5"></div>
           <div><label for="p_other">Other income ($)</label><input class="pin" id="p_other" type="number" inputmode="decimal" value="0" min="0"></div>
           <div><label for="p_opex">Operating expenses before management ($)</label><input class="pin" id="p_opex" type="number" inputmode="decimal" value="80000" min="0"><div class="hint">Taxes, insurance, repairs, utilities, payroll.</div></div>
           <div><label for="p_mgmt">Management fee (% of income)</label><input class="pin" id="p_mgmt" type="number" inputmode="decimal" value="4" min="0" step="0.5"></div>
@@ -227,7 +245,7 @@ td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-w
         <h3 style="margin-top:22px">Purchase and financing</h3>
         <div class="stack g2">
           <div><label for="p_price">Purchase price ($)</label><input class="pin" id="p_price" type="number" inputmode="decimal" value="3000000" min="0"></div>
-          <div><label for="p_closing">Closing costs (% of price)</label><input class="pin" id="p_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
+          <div><label for="p_closing">Closing costs and loan fees (% of price)</label><input class="pin" id="p_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
           <div><label for="p_ltv">Loan to value (%)</label><input class="pin" id="p_ltv" type="number" inputmode="decimal" value="65" min="0" max="100"></div>
           <div><label for="p_rate">Interest rate (%)</label><input class="pin" id="p_rate" type="number" inputmode="decimal" value="7" min="0" step="0.05"></div>
           <div><label for="p_amort">Amortization (years)</label><input class="pin" id="p_amort" type="number" inputmode="decimal" value="25" min="1" max="40"></div>

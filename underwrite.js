@@ -150,16 +150,16 @@ function irr(flows){
 /* Multi-year pro forma. Year 1 values are in today's dollars at the start of the hold. */
 function proforma(i){
   var sf=num(i.sf),hold=Math.max(1,Math.min(10,Math.round(num(i.hold))||5));
-  var gpi=num(i.gpi),vacPct=num(i.vacPct),other=num(i.other),opex1=num(i.opex),mgmtPct=num(i.mgmtPct),resPsf=num(i.resPsf),capex=num(i.capex);
+  var gpi=num(i.gpi),reimb0=num(i.reimb),vacPct=num(i.vacPct),other=num(i.other),opex1=num(i.opex),mgmtPct=num(i.mgmtPct),resPsf=num(i.resPsf),capex=num(i.capex);
   var g=num(i.rentGrowth)/100,e=num(i.expGrowth)/100;
   var price=num(i.price),ltv=num(i.ltv),rate=num(i.rate),amort=num(i.amort)||25,io=!!i.io,closing=num(i.closing),exitCap=num(i.exitCap),sell=num(i.sellCost);
   var loan=price*ltv/100,monthly=pmt(loan,rate,amort,io),ds=monthly*12;
   var r=rate/100/12,bal=loan,years=[];
   var yr=function(t){ // t = 1-based
-    var gp=gpi*Math.pow(1+g,t-1),v=gp*vacPct/100,oth=other*Math.pow(1+g,t-1);
-    var egi=gp-v+oth,mgmt=egi*mgmtPct/100,ox=opex1*Math.pow(1+e,t-1)+mgmt,noi=egi-ox;
+    var gp=gpi*Math.pow(1+g,t-1),rb=reimb0*Math.pow(1+e,t-1),v=(gp+rb)*vacPct/100,oth=other*Math.pow(1+g,t-1);
+    var egi=gp+rb-v+oth,mgmt=egi*mgmtPct/100,ox=opex1*Math.pow(1+e,t-1)+mgmt,noi=egi-ox;
     var res=(resPsf*sf+capex)*Math.pow(1+e,t-1);
-    return {gpi:gp,vac:v,other:oth,egi:egi,opex:ox,noi:noi,res:res,cfbd:noi-res};
+    return {gpi:gp,reimb:rb,vac:v,other:oth,egi:egi,opex:ox,noi:noi,res:res,cfbd:noi-res};
   };
   for(var t=1;t<=hold;t++){
     var y=yr(t);
@@ -248,7 +248,7 @@ $("rr_example").addEventListener("click",function(){
   rowsEl.innerHTML="";var y=new Date().getFullYear();
   [["Suite 100 - Dental office",2400,28,"NNN",y+3+"-06-30",0,0],["Suite 110 - Insurance agency",1800,26,"NNN",y+1+"-12-31",0,0],["Suite 120 - Salon",1500,27.5,"NNN",y+4+"-03-31",0,0],["Suite 130 - Vacant",2000,0,"NNN","",1,29],["Suite 140 - Restaurant",3300,24,"NNN",y+6+"-09-30",0,0]]
    .forEach(function(a){addRow({name:a[0],sf:a[1],psf:a[2],type:a[3],exp:a[4],vacant:a[5],mkt:a[6]});});
-  var ex={u_taxes:41000,u_ins:13500,u_cam:36000,u_util:9000,u_pay:6000,u_mgmt:4,u_res:.15,u_other:3000,u_credit:1,u_price:2725000,u_ltv:65,u_rate:7,u_amort:25,u_closing:2,u_target:7};
+  var ex={u_taxes:41000,u_ins:13500,u_cam:36000,u_util:9000,u_pay:6000,u_mgmt:4,u_res:.15,u_other:3000,u_credit:1,u_price:2725000,u_ltv:65,u_amort:25,u_closing:2,u_target:7};
   Object.keys(ex).forEach(function(k){$(k).value=ex[k];});uRun();
 });
 $("rr_template").addEventListener("click",function(){
@@ -278,7 +278,7 @@ function uRun(){
   var host=$("r_lines");host.innerHTML="";
   L.forEach(function(x){var d=document.createElement("div");d.className="row"+(x[2]?" tot":"");var a=document.createElement("span");a.textContent=x[0];var b=document.createElement("b");b.textContent=x[1];d.appendChild(a);d.appendChild(b);host.appendChild(d);});
   var M=[["Cap rate (NOI / price)",pct(r.capRate)],["Cap rate after reserves",pct(r.capAfter)],["Price per SF",usd(r.pricePsf,0)],["NOI per SF",usd(r.noiPsf,2)],["Expense ratio",pct(r.expRatio,1)],
-   ["Loan amount",usd(r.loan)],["Annual debt service",usd(r.ds)],["DSCR",x2(r.dscr)],["Debt yield",pct(r.debtYield)],["Cash invested (equity + closing)",usd(r.equity)],["Cash flow after debt",usd(r.cf)],["Cash-on-cash return",pct(r.coc)],["Break-even occupancy",pct(r.breakEven,1)],
+   ["Loan amount",usd(r.loan)],["Annual debt service",usd(r.ds)],["DSCR (NOI after reserves)",x2(r.dscr)],["Debt yield",pct(r.debtYield)],["Cash invested (equity + closing)",usd(r.equity)],["Cash flow after debt",usd(r.cf)],["Cash-on-cash return",pct(r.coc)],["Break-even occupancy",pct(r.breakEven,1)],
    ["Weighted avg. lease term (by SF)",r.walt==null?"-":r.walt.toFixed(1)+" yrs"]];
   var mh=$("r_metrics");mh.innerHTML="";
   M.forEach(function(x){var d=document.createElement("div");d.className="row";var a=document.createElement("span");a.textContent=x[0];var b=document.createElement("b");b.textContent=x[1];d.appendChild(a);d.appendChild(b);mh.appendChild(d);});
@@ -306,7 +306,7 @@ addRow();uRun();
 var proLast=null;
 function pRun(){
   var g=function(id){return $(id).value;};
-  var r=UW.proforma({sf:g("p_sf"),hold:g("p_hold"),gpi:g("p_gpi"),vacPct:g("p_vac"),other:g("p_other"),opex:g("p_opex"),mgmtPct:g("p_mgmt"),resPsf:g("p_res"),capex:g("p_capex"),
+  var r=UW.proforma({sf:g("p_sf"),hold:g("p_hold"),gpi:g("p_gpi"),reimb:g("p_reimb"),vacPct:g("p_vac"),other:g("p_other"),opex:g("p_opex"),mgmtPct:g("p_mgmt"),resPsf:g("p_res"),capex:g("p_capex"),
     rentGrowth:g("p_rg"),expGrowth:g("p_eg"),price:g("p_price"),ltv:g("p_ltv"),rate:g("p_rate"),amort:g("p_amort"),io:$("p_io").checked,closing:g("p_closing"),exitCap:g("p_exit"),sellCost:g("p_sell")});
   proLast=r;
   set("p_irr",r.irr==null?"-":pct(r.irr,1));set("p_mult",r.multiple==null?"-":x2(r.multiple));
@@ -321,7 +321,7 @@ function pRun(){
   if(N($("p_rg").value)>N($("p_eg").value)+2)fl.push("Income growth is more than 2 points above expense growth. Check that this is realistic for your leases.");
   $("p_flags").innerHTML="";fl.forEach(function(f){var li=document.createElement("li");li.textContent=f;$("p_flags").appendChild(li);});$("p_warn").hidden=!fl.length;
   var T=$("p_table");T.innerHTML="";
-  var lines=[["Gross potential income","gpi",1],["Vacancy and credit loss","vac",-1],["Other income","other",1],["Effective gross income","egi",1,1],["Operating expenses","opex",-1],["Net operating income","noi",1,1],["Reserves, leasing and capex","res",-1],["Cash flow before debt","cfbd",1,1],["Debt service","ds",-1],["Cash flow after debt","cf",1,1],["DSCR","dscr",0],["Loan balance (end of year)","bal",1]];
+  var lines=[["Gross potential rent","gpi",1],["Expense reimbursements","reimb",1],["Vacancy and credit loss","vac",-1],["Other income","other",1],["Effective gross income","egi",1,1],["Operating expenses","opex",-1],["Net operating income","noi",1,1],["Reserves, leasing and capex","res",-1],["Cash flow before debt","cfbd",1,1],["Debt service","ds",-1],["Cash flow after debt","cf",1,1],["DSCR","dscr",0],["Loan balance (end of year)","bal",1]];
   var hr=document.createElement("tr");var th=document.createElement("th");th.textContent="Year";hr.appendChild(th);
   r.years.forEach(function(y){var t=document.createElement("th");t.textContent=y.t;hr.appendChild(t);});T.appendChild(hr);
   lines.forEach(function(L){var tr=document.createElement("tr");if(L[3])tr.className="tot";var td=document.createElement("td");td.textContent=L[0];tr.appendChild(td);
@@ -333,7 +333,7 @@ $("p_pull").addEventListener("click",function(){
   var r=last;if(!r||!(r.totalSf>0)){alert("Add your rent roll in the Full underwriting tab first.");return;}
   var potTotal=r.gpr+r.potReimb,lost=r.vacPotential+(r.potReimb-r.reimb)+r.credit;
   var set2=function(id,v){$(id).value=v;};
-  set2("p_gpi",Math.round(r.gpr+r.potReimb));set2("p_other",Math.round(r.other));
+  set2("p_gpi",Math.round(r.gpr));set2("p_reimb",Math.round(r.potReimb));set2("p_other",Math.round(r.other));
   set2("p_vac",potTotal>0?(lost/potTotal*100).toFixed(3):0);
   set2("p_opex",Math.round(r.taxes+r.ins+r.cam+r.util+r.pay));set2("p_mgmt",$("u_mgmt").value);
   set2("p_sf",r.totalSf);set2("p_res",$("u_res").value);
@@ -342,6 +342,29 @@ $("p_pull").addEventListener("click",function(){
   $("p_io").checked=$("u_io").checked;pRun();
 });
 pRun();
+
+
+/* ---- Live market rates ---- */
+var rateTouched={u:false,p:false};
+["u_rate","p_rate"].forEach(function(id){$(id).addEventListener("input",function(ev){if(ev.isTrusted)rateTouched[id[0]]=true;});});
+var mkt={ten:null,sofr:null,prime:null};
+function suggested(){var sp=N($("m_spread").value);return mkt.ten==null?null:Math.round((mkt.ten+sp)*20)/20;}
+function applyRate(force){
+  var s=suggested();if(s==null)return;
+  set("m_suggest",s.toFixed(2)+"%");
+  if(force||!rateTouched.u){$("u_rate").value=s.toFixed(2);rateTouched.u=false;}
+  if(force||!rateTouched.p){$("p_rate").value=s.toFixed(2);rateTouched.p=false;}
+  uRun();pRun();
+}
+$("m_spread").addEventListener("input",function(){applyRate(false);});
+$("m_apply").addEventListener("click",function(){applyRate(true);});
+fetch("/api/rates").then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.rates)throw 0;
+  mkt.ten=d.rates.ten;mkt.sofr=d.rates.sofr;mkt.prime=d.rates.prime;
+  set("m_ten",mkt.ten==null?"-":mkt.ten.toFixed(2)+"%");set("m_sofr",mkt.sofr==null?"-":mkt.sofr.toFixed(2)+"%");set("m_prime",mkt.prime==null?"-":mkt.prime.toFixed(2)+"%");
+  set("m_asof",d.fallback?"Showing recent values; live feed unavailable right now.":"Updated daily from the Federal Reserve (via FRED). Latest data: "+(d.asOf&&d.asOf.ten||"")+".");
+  applyRate(false);
+}).catch(function(){set("m_asof","Live rates unavailable right now. Enter a current lender quote.");});
 
 /* ---- Lead capture ---- */
 var HS="https://api.hsforms.com/submissions/v3/integration/submit/243150086/b96255f0-f5d9-4d6b-89da-855d32642640";
