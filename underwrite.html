@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOI, Cap Rate and Underwriting Tools | OwnCommercial.ai</title>
+<meta name="description" content="Free commercial real estate tools: calculate NOI and cap rate, estimate operating expenses, or enter a rent roll and expenses to get a full underwriting with DSCR, cash-on-cash and value.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tabbtn{border:1px solid var(--line);background:#0b1220;color:var(--muted);padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.tabbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.stack{display:grid;gap:14px}
+.stack.g2{grid-template-columns:1fr 1fr}.stack.g3{grid-template-columns:repeat(3,1fr)}
+.res .row,.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--accent2);text-align:right}
+.row.tot{border-top:1px solid #334155}.row.tot span,.row.tot b{font-weight:900;color:#fff}
+.big{font-size:38px;font-weight:900;color:var(--accent2);line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+h3{margin:0 0 14px}
+.hint{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:4px}
+td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
+td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
+.x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
+.btn2{display:inline-block;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+.warn{border:1px solid #b45309;background:#2a1a05;border-radius:14px;padding:14px 18px;margin-top:14px}
+.warn li{margin:6px 0;color:#fde68a;font-size:14px}
+.section-gap{margin-top:26px}
+@media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab{display:block!important}#tab-quick,#tab-opex{display:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E3Y0C78PPT');
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav>
+    <a href="index.html">Buy / Lease</a>
+    <a href="listings.html">Availability</a>
+    <a href="underwrite.html">Underwriting</a>
+    <a href="calculator.html">Own vs. Rent</a>
+    <a href="news.html">News</a>
+    <a href="sell.html">Sell</a>
+  </nav>
+</header>
+
+<section class="section" id="uwApp">
+  <p class="eyebrow">Investor Tools</p>
+  <h1>NOI, cap rate and underwriting</h1>
+  <p class="sub">Run the numbers on a commercial property in minutes. Calculate NOI and cap rate, estimate operating expenses, or enter a rent roll with taxes and insurance to get a full underwriting. Everything runs in your browser. Nothing is saved or sent unless you choose to contact Luis.</p>
+
+  <div class="tabs noprint">
+    <button class="tabbtn on" data-tab="tab-quick" type="button">Quick NOI and cap rate</button>
+    <button class="tabbtn" data-tab="tab-opex" type="button">Estimate operating expenses</button>
+    <button class="tabbtn" data-tab="tab-full" type="button">Full underwriting (rent roll)</button>
+  </div>
+
+  <!-- QUICK -->
+  <div class="tab" id="tab-quick">
+    <div class="two">
+      <div class="form-block">
+        <h3>Your numbers</h3>
+        <div class="stack">
+          <div><label for="q_gross">Gross annual rental income ($)</label><input id="q_gross" type="number" inputmode="decimal" value="450000" min="0"><div class="hint">All rent plus reimbursements and other income if the property were fully leased.</div></div>
+          <div class="stack g2">
+            <div><label for="q_vac">Vacancy and credit loss (%)</label><input id="q_vac" type="number" inputmode="decimal" value="7" min="0" max="100" step="0.5"></div>
+            <div><label for="q_opex">Operating expenses per year ($)</label><input id="q_opex" type="number" inputmode="decimal" value="140000" min="0"><div class="hint">Taxes, insurance, repairs, management, utilities. Not loan payments.</div></div>
+          </div>
+          <div class="stack g2">
+            <div><label for="q_price">Purchase price ($)</label><input id="q_price" type="number" inputmode="decimal" value="4500000" min="0"><div class="hint">Optional. Gives you the cap rate.</div></div>
+            <div><label for="q_cap">Target cap rate (%)</label><input id="q_cap" type="number" inputmode="decimal" value="7" min="0" step="0.05"><div class="hint">Optional. Gives you the value.</div></div>
+          </div>
+          <div><label for="q_sf">Building size (SF)</label><input id="q_sf" type="number" inputmode="decimal" value="30000" min="0"><div class="hint">Optional. Adds per-SF figures.</div></div>
+        </div>
+      </div>
+      <div class="card res">
+        <div class="kpis"><div><div class="fine">Net operating income (NOI)</div><div class="big" id="q_noi">-</div></div><div><div class="fine">Cap rate</div><div class="big" id="q_caprate">-</div></div></div>
+        <div class="row"><span>Effective gross income</span><b id="q_egi">-</b></div>
+        <div class="row"><span>Expense ratio</span><b id="q_ratio">-</b></div>
+        <div class="row"><span>Value at target cap rate</span><b id="q_value">-</b></div>
+        <div class="row"><span>NOI per SF</span><b id="q_noipsf">-</b></div>
+        <div class="row"><span>Price per SF</span><b id="q_pricepsf">-</b></div>
+        <div class="row"><span>Value per SF at target cap</span><b id="q_valpsf">-</b></div>
+        <p class="fine" style="margin:14px 0 0">NOI = effective gross income minus operating expenses. Cap rate = NOI divided by price. Value = NOI divided by cap rate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEX -->
+  <div class="tab" id="tab-opex" hidden>
+    <div class="two">
+      <div class="form-block">
+        <h3>Property</h3>
+        <div class="stack">
+          <div class="stack g2">
+            <div><label for="o_type">Property type</label><select id="o_type"><option>Retail</option><option>Office</option><option>Industrial</option><option>Flex</option></select></div>
+            <div><label for="o_sf">Building size (SF)</label><input id="o_sf" type="number" inputmode="decimal" value="20000" min="0"></div>
+          </div>
+          <div class="stack g2">
+            <div><label for="o_value">Price or assessed value ($)</label><input id="o_value" type="number" inputmode="decimal" value="3000000" min="0"></div>
+            <div><label for="o_income">Annual income ($)</label><input id="o_income" type="number" inputmode="decimal" value="300000" min="0"><div class="hint">Used for the management fee.</div></div>
+          </div>
+          <div class="stack g2">
+            <div><label for="o_taxrate">Property tax rate (%)</label><input id="o_taxrate" type="number" inputmode="decimal" value="2.2" min="0" step="0.05"><div class="hint">Total rate in Texas varies by county and district, often about 1.8% to 2.8%. Look up the exact rate on the county appraisal district site.</div></div>
+            <div><label for="o_assess">Assessed as % of value</label><input id="o_assess" type="number" inputmode="decimal" value="100" min="0" step="1"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card res">
+        <div class="fine">Estimated operating expenses per year</div>
+        <div class="big" id="o_total">-</div><div class="fine" id="o_totalpsf" style="margin-bottom:10px"></div>
+        <div id="o_rows"></div>
+        <div class="row"><span>Replacement reserves (below NOI)</span><b id="o_res">-</b></div>
+        <button class="cta noprint" type="button" id="o_send" style="margin-top:14px">Use these in the full underwriting</button>
+        <p class="fine" style="margin:14px 0 0">These are rough planning figures based on typical commercial rules of thumb, not quotes or averages for your property. Replace them with the seller's actual taxes, insurance quote and operating statements.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL -->
+  <div class="tab" id="tab-full" hidden>
+    <div class="form-block">
+      <h3>1. Rent roll</h3>
+      <p class="fine" style="margin-top:0">Add one row per suite. Check <b>Vacant</b> for empty space and give it a market rent. For NNN leases the tenant pays its share of taxes, insurance and common area costs. Modified gross reimburses common area only. Full service reimburses nothing.</p>
+      <div class="noprint">
+        <button type="button" class="btn2" id="rr_add">+ Add row</button>
+        <label class="btn2" style="display:inline-block;margin-bottom:8px">Upload CSV<input id="rr_file" type="file" accept=".csv,text/csv" hidden></label>
+        <button type="button" class="btn2" id="rr_template">Download CSV template</button>
+        <button type="button" class="btn2" id="rr_example">Load example</button>
+        <button type="button" class="btn2" id="rr_clear">Clear</button>
+      </div>
+      <p class="fine" id="rr_msg"></p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tenant / suite</th><th>SF</th><th>Rent $/SF/yr</th><th>Lease type</th><th>Expires</th><th>Vacant</th><th>Market $/SF</th><th></th></tr></thead>
+        <tbody id="rr_body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="two section-gap">
+      <div class="form-block">
+        <h3>2. Expenses (annual $)</h3>
+        <div class="stack g2">
+          <div><label for="u_taxes">Property taxes</label><input class="uin" id="u_taxes" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_ins">Insurance</label><input class="uin" id="u_ins" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_cam">Repairs, maintenance, CAM</label><input class="uin" id="u_cam" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_util">Utilities</label><input class="uin" id="u_util" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_pay">Payroll, admin, other</label><input class="uin" id="u_pay" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_mgmt">Management fee (% of EGI)</label><input class="uin" id="u_mgmt" type="number" inputmode="decimal" value="4" min="0" step="0.5"></div>
+          <div><label for="u_res">Reserves ($/SF/yr)</label><input class="uin" id="u_res" type="number" inputmode="decimal" value="0.15" min="0" step="0.05"></div>
+          <div><label for="u_other">Other income ($/yr)</label><input class="uin" id="u_other" type="number" inputmode="decimal" min="0"><div class="hint">Parking, signs, antenna, late fees.</div></div>
+          <div><label for="u_credit">Credit loss (%)</label><input class="uin" id="u_credit" type="number" inputmode="decimal" value="1" min="0" step="0.5"><div class="hint">On top of vacant suites.</div></div>
+        </div>
+        <p class="fine">Don't know the expenses? Use the <a href="#" onclick="document.querySelector('[data-tab=tab-opex]').click();return false" style="color:var(--accent2)">expense estimator</a>.</p>
+        <h3 style="margin-top:22px">3. Purchase and financing</h3>
+        <div class="stack g2">
+          <div><label for="u_price">Purchase price ($)</label><input class="uin" id="u_price" type="number" inputmode="decimal" min="0"></div>
+          <div><label for="u_target">Target cap rate (%)</label><input class="uin" id="u_target" type="number" inputmode="decimal" min="0" step="0.05"><div class="hint">Sets the value table. Blank uses the going-in cap rate.</div></div>
+          <div><label for="u_ltv">Loan to value (%)</label><input class="uin" id="u_ltv" type="number" inputmode="decimal" value="65" min="0" max="100"></div>
+          <div><label for="u_rate">Interest rate (%)</label><input class="uin" id="u_rate" type="number" inputmode="decimal" value="7" min="0" step="0.05"><div class="hint">Use a current lender quote.</div></div>
+          <div><label for="u_amort">Amortization (years)</label><input class="uin" id="u_amort" type="number" inputmode="decimal" value="25" min="1" max="40"></div>
+          <div><label for="u_closing">Closing costs (% of price)</label><input class="uin" id="u_closing" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div>
+        </div>
+        <label style="margin-top:14px;display:flex;gap:10px;align-items:center"><input class="uin" id="u_io" type="checkbox" style="width:auto"> Interest-only loan</label>
+      </div>
+
+      <div class="card res">
+        <div class="kpis"><div><div class="fine">Net operating income</div><div class="big" id="r_noi">-</div></div><div><div class="fine">Cap rate</div><div class="big" id="r_cap">-</div></div></div>
+        <div id="r_flagbox" class="warn" hidden><b>Worth a closer look</b><ul id="r_flags" style="margin:8px 0 0;padding-left:18px"></ul></div>
+        <h3 style="margin-top:18px">Income and expenses</h3>
+        <div id="r_lines"></div>
+        <h3 style="margin-top:18px">Returns and debt</h3>
+        <div id="r_metrics"></div>
+        <div id="r_senswrap" hidden>
+          <h3 style="margin-top:18px">Value at different cap rates</h3>
+          <table><thead><tr><th>Cap rate</th><th>Value</th><th>Per SF</th></tr></thead><tbody id="r_sens"></tbody></table>
+        </div>
+        <div id="r_rollwrap" hidden>
+          <h3 style="margin-top:18px">Lease expirations</h3>
+          <table><thead><tr><th>Year</th><th>SF</th><th>% of leased</th><th>Rent</th></tr></thead><tbody id="r_roll"></tbody></table>
+        </div>
+        <button type="button" class="cta noprint" id="u_print">Print or save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-gap" id="lead" style="max-width:760px">
+    <h3>Want Luis to review your numbers?</h3>
+    <p class="fine" style="margin-top:0">Send your results and Luis will take a look and tell you what he sees. No obligation.</p>
+    <form id="leadForm">
+      <div class="grid">
+        <div><label for="lf1">First name</label><input id="lf1" name="firstname" required></div>
+        <div><label for="lf2">Last name</label><input id="lf2" name="lastname" required></div>
+        <div><label for="lf3">Email</label><input id="lf3" name="email" type="email" required></div>
+        <div><label for="lf4">Phone</label><input id="lf4" name="phone" type="tel"></div>
+      </div>
+      <div><label for="lf5">Anything to add? (optional)</label><textarea id="lf5" name="message" rows="3" placeholder="Property address, what you are trying to do"></textarea></div>
+      <button class="submit" type="submit">Send my numbers to Luis</button>
+      <div class="status-message" id="leadStatus"></div>
+    </form>
+  </div>
+
+  <p class="fine" style="margin-top:22px;max-width:860px">These tools are for general information and education only. They are not an appraisal, a broker price opinion, loan approval, or financial, tax or legal advice, and results depend entirely on the numbers you enter. Verify every figure against the seller's actual leases, operating statements, tax bills and insurance quotes, and talk to a lender, CPA and attorney before making a decision.</p>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script src="underwrite.js"></script>
+</body>
+</html>
