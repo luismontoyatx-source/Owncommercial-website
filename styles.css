@@ -29,3 +29,16 @@
 
 footer .legal{margin-top:8px;font-size:13px;line-height:1.6}footer .legal a{color:var(--accent2);text-decoration:underline}
 @keyframes pulse{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+
+/* header: logo to the left, tidy mobile nav */
+header{padding:16px 28px}
+header .brand{margin-right:24px;white-space:nowrap;flex:0 0 auto}
+header nav{display:flex;align-items:center;justify-content:flex-end;gap:4px 22px;flex-wrap:wrap}
+header nav a{margin-left:0;white-space:nowrap}
+@media(max-width:800px){
+  header{flex-direction:column;align-items:flex-start;gap:10px;padding:12px 16px 8px}
+  header .brand{font-size:22px;margin-right:0}
+  header nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:0 20px;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 92%,transparent)}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{font-size:14px;padding:6px 0;flex:0 0 auto}
+}
