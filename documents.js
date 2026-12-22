@@ -1,8 +1,7 @@
 (function(){
 "use strict";
-/* Secure upload uses a HubSpot form with a file upload field (files are stored privately in HubSpot).
-   Set formId (and region if HubSpot gave you one other than na1) once the form exists. */
-var HS_UPLOAD={portalId:"243150086",formId:"",region:"na1"};
+/* Secure upload: HubSpot form "Secure Document Upload" (file field, stored privately in HubSpot and attached to the contact). */
+var HS_UPLOAD={portalId:"243150086",formId:"d31ebc23-a157-4cc1-ad50-38c85765a0c1",region:"na2"};
 var HS="https://api.hsforms.com/submissions/v3/integration/submit/243150086/b96255f0-f5d9-4d6b-89da-855d32642640";
 var $=function(id){return document.getElementById(id);};
 
@@ -16,8 +15,10 @@ document.querySelectorAll(".tabbtn").forEach(function(b){
 
 function showUpload(){
   if(HS_UPLOAD.formId){
-    var s=document.createElement("script");s.src="https://js.hsforms.net/forms/embed/v2.js";s.charset="utf-8";
-    s.onload=function(){window.hbspt&&hbspt.forms.create({region:HS_UPLOAD.region,portalId:HS_UPLOAD.portalId,formId:HS_UPLOAD.formId,target:"#hsUpload"});};
+    var d=document.createElement("div");d.className="hs-form-frame";
+    d.setAttribute("data-region",HS_UPLOAD.region);d.setAttribute("data-form-id",HS_UPLOAD.formId);d.setAttribute("data-portal-id",HS_UPLOAD.portalId);
+    $("hsUpload").appendChild(d);
+    var s=document.createElement("script");s.src="https://js-"+HS_UPLOAD.region+".hsforms.net/forms/embed/"+HS_UPLOAD.portalId+".js";s.defer=true;
     document.body.appendChild(s);
   }else $("uploadFallback").hidden=false;
 }
