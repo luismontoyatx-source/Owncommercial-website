@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Commercial Real Estate Calculators: GRM, NNN Lease Cost, Loan Capacity | OwnCommercial.ai</title>
+<meta name="description" content="Free commercial real estate calculators: gross rent multiplier (GRM), NNN lease cost and net effective rent, rent affordability, space needed, loan capacity and DSCR, and seller net proceeds.">
+<link rel="canonical" href="https://owncommercial.ai/tools.html">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tabbtn{border:1px solid var(--line);background:#0b1220;color:var(--muted);padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.tabbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.stack{display:grid;gap:14px}
+.stack.g2{grid-template-columns:1fr 1fr}.stack.g3{grid-template-columns:repeat(3,1fr)}
+.res .row,.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--accent2);text-align:right}
+.row.tot{border-top:1px solid #334155}.row.tot span,.row.tot b{font-weight:900;color:#fff}
+.big{font-size:38px;font-weight:900;color:var(--accent2);line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+h3{margin:0 0 14px}
+.hint{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:4px}#p_table td,#p_table th{text-align:right;padding:9px 10px;white-space:nowrap}#p_table td:first-child,#p_table th:first-child{text-align:left;position:sticky;left:0;background:#111827}#p_table tr.tot td{font-weight:900;color:#fff}#p_table td{border-bottom:1px solid var(--line)}
+td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
+td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
+.x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
+.btn2{display:inline-block;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+.warn{border:1px solid #b45309;background:#2a1a05;border-radius:14px;padding:14px 18px;margin-top:14px}
+.warn li{margin:6px 0;color:#fde68a;font-size:14px}
+.section-gap{margin-top:26px}
+@media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab:not([hidden]){display:block}#tab-quick,#tab-opex{display:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E3Y0C78PPT');
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav>
+    <a href="index.html">Buy / Lease</a>
+    <a href="listings.html">Availability</a>
+    <a href="underwrite.html">Underwriting</a>
+    <a href="tools.html">Tools</a>
+    <a href="calculator.html">Own vs. Rent</a>
+    <a href="news.html">News</a>
+    <a href="sell.html">Sell</a>
+  </nav>
+</header>
+
+<section class="section" id="toolsApp">
+  <p class="eyebrow">Free Tools</p>
+  <h1>Commercial real estate calculators</h1>
+  <p class="sub">Quick answers for tenants, buyers, investors and owners: gross rent multiplier, NNN lease cost, what rent you can afford, how much space you need, how much you can borrow, and what you would net from a sale. Looking for NOI, cap rate or a full underwriting? Try the <a href="underwrite.html" style="color:var(--accent2);font-weight:700">underwriting tools</a>.</p>
+
+  <div class="tabs noprint">
+    <button class="tabbtn on" data-tab="grm" type="button">GRM and price metrics</button>
+    <button class="tabbtn" data-tab="lease" type="button">Lease cost and NNN</button>
+    <button class="tabbtn" data-tab="afford" type="button">What rent can I afford</button>
+    <button class="tabbtn" data-tab="space" type="button">How much space</button>
+    <button class="tabbtn" data-tab="loan" type="button">Loan capacity and DSCR</button>
+    <button class="tabbtn" data-tab="sell" type="button">Seller net proceeds</button>
+  </div>
+
+  <div class="tab" id="tab-grm">
+    <p class="fine" style="margin:0 0 14px;max-width:820px">The gross rent multiplier is price divided by gross annual rent. It is a fast way to compare buildings before you dig into expenses. A lower GRM means you pay less per dollar of rent, but it ignores vacancy and operating costs, so use NOI and cap rate before you decide.</p>
+    <div class="two">
+      <div class="form-block"><h3>Your property</h3><div class="stack"><div><label for="g_price">Asking or purchase price ($)</label><input id="g_price" type="number" inputmode="decimal" value="2000000" min="0" ></div><div><label for="g_rent">Gross annual rent ($)</label><input id="g_rent" type="number" inputmode="decimal" value="250000" min="0" ><div class="hint">Total scheduled rent per year, before vacancy and expenses.</div></div><div class="stack g2"><div><label for="g_sf">Building size (SF)</label><input id="g_sf" type="number" inputmode="decimal" value="10000" min="0" ></div><div><label for="g_noi">Net operating income, optional ($)</label><input id="g_noi" type="number" inputmode="decimal" value="150000" min="0" ></div></div><div><label for="g_mkt">Typical GRM for similar buildings, optional</label><input id="g_mkt" type="number" inputmode="decimal" value="" min="0" step="0.1"><div class="hint">If you know what comparable buildings sell for, enter their GRM to see what this one would be worth at that multiple.</div></div></div></div>
+      <div class="card res" id="g_out"></div>
+    </div>
+  </div>
+  <div class="tab" id="tab-lease" hidden>
+    <p class="fine" style="margin:0 0 14px;max-width:820px">See what a lease really costs. NNN (triple net) charges are the tenant's share of property taxes, insurance and common area upkeep, on top of base rent. This adds rent increases, free rent and the landlord's tenant improvement (TI) allowance to show the net effective rent and the total cost over the term. Tick the box to put two spaces side by side.</p>
+    <div class="two">
+      <div class="form-block"><h3>Your lease</h3><div class="stack"><div><h3 style="font-size:16px;margin-bottom:10px">Space A</h3><div class="stack">
+      <div class="stack g2"><div><label for="la_sf">Size (SF)</label><input id="la_sf" type="number" inputmode="decimal" value="3000" min="0" ></div><div><label for="la_term">Lease term (years)</label><input id="la_term" type="number" inputmode="decimal" value="5" min="0" ></div></div>
+      <div class="stack g2"><div><label for="la_base">Base rent ($/SF/yr)</label><input id="la_base" type="number" inputmode="decimal" value="24" min="0" step="0.25"></div><div><label for="la_nnn">NNN charges ($/SF/yr)</label><input id="la_nnn" type="number" inputmode="decimal" value="9" min="0" step="0.25"></div></div>
+      <div class="stack g2"><div><label for="la_esc">Annual base rent increase (%)</label><input id="la_esc" type="number" inputmode="decimal" value="3" min="0" step="0.25"></div><div><label for="la_free">Free rent (months)</label><input id="la_free" type="number" inputmode="decimal" value="2" min="0" step="0.5"></div></div>
+      <div class="stack g2"><div><label for="la_ti">Landlord TI allowance ($/SF)</label><input id="la_ti" type="number" inputmode="decimal" value="10" min="0" step="0.5"></div><div><label for="la_other">Your build-out or moving cost ($)</label><input id="la_other" type="number" inputmode="decimal" value="0" min="0" ></div></div></div></div>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="l_useb" style="width:auto"> Compare a second space</label>
+  <div id="lb_wrap" hidden><div><h3 style="font-size:16px;margin-bottom:10px">Space B</h3><div class="stack">
+      <div class="stack g2"><div><label for="lb_sf">Size (SF)</label><input id="lb_sf" type="number" inputmode="decimal" value="3000" min="0" ></div><div><label for="lb_term">Lease term (years)</label><input id="lb_term" type="number" inputmode="decimal" value="5" min="0" ></div></div>
+      <div class="stack g2"><div><label for="lb_base">Base rent ($/SF/yr)</label><input id="lb_base" type="number" inputmode="decimal" value="22" min="0" step="0.25"></div><div><label for="lb_nnn">NNN charges ($/SF/yr)</label><input id="lb_nnn" type="number" inputmode="decimal" value="9" min="0" step="0.25"></div></div>
+      <div class="stack g2"><div><label for="lb_esc">Annual base rent increase (%)</label><input id="lb_esc" type="number" inputmode="decimal" value="3" min="0" step="0.25"></div><div><label for="lb_free">Free rent (months)</label><input id="lb_free" type="number" inputmode="decimal" value="0" min="0" step="0.5"></div></div>
+      <div class="stack g2"><div><label for="lb_ti">Landlord TI allowance ($/SF)</label><input id="lb_ti" type="number" inputmode="decimal" value="10" min="0" step="0.5"></div><div><label for="lb_other">Your build-out or moving cost ($)</label><input id="lb_other" type="number" inputmode="decimal" value="0" min="0" ></div></div></div></div></div>
+  <div class="stack g2"><div><label for="l_nnnesc">Annual NNN increase (%)</label><input id="l_nnnesc" type="number" inputmode="decimal" value="3" min="0" step="0.25"></div><label style="display:flex;gap:10px;align-items:center;font-weight:700;margin-top:26px"><input type="checkbox" id="l_abate" style="width:auto"> Free rent also covers NNN</label></div></div></div>
+      <div id="l_out"></div>
+    </div>
+  </div>
+  <div class="tab" id="tab-afford" hidden>
+    <p class="fine" style="margin:0 0 14px;max-width:820px">Work backward from your sales to find the rent you can carry. Good for restaurants, retail, salons, clinics and any business that sells to customers.</p>
+    <div class="two">
+      <div class="form-block"><h3>Your business</h3><div class="stack"><div><label for="a_sales">Expected annual sales or revenue ($)</label><input id="a_sales" type="number" inputmode="decimal" value="1000000" min="0" ></div><div><label for="a_pct">Target occupancy cost (% of sales)</label><input id="a_pct" type="number" inputmode="decimal" value="8" min="0" step="0.5"><div class="hint">Rent plus NNN as a share of sales. Many operators aim for roughly 5% to 12% depending on the business. Ask your accountant what fits yours.</div></div><div class="stack g2"><div><label for="a_sf">Space size (SF)</label><input id="a_sf" type="number" inputmode="decimal" value="2000" min="0" ></div><div><label for="a_nnn">NNN charges ($/SF/yr)</label><input id="a_nnn" type="number" inputmode="decimal" value="10" min="0" step="0.25"></div></div><div><label for="a_ask">Asking base rent to test, optional ($/SF/yr)</label><input id="a_ask" type="number" inputmode="decimal" value="35" min="0" step="0.25"></div></div></div>
+      <div class="card res" id="a_out"></div>
+    </div>
+  </div>
+  <div class="tab" id="tab-space" hidden>
+    <p class="fine" style="margin:0 0 14px;max-width:820px">Not sure how much space to look for? Enter your headcount or seats and get a range in square feet, plus the parking to look for.</p>
+    <div class="two">
+      <div class="form-block"><h3>Your business</h3><div class="stack"><div><label for="s_type">Type of space</label><select id="s_type"><option value="office">Office</option><option value="medical">Medical or dental</option><option value="restaurant">Restaurant</option><option value="warehouse">Warehouse or distribution</option><option value="retail">Retail, salon or showroom</option></select></div><div><label for="s_count">Number of <span id="s_unit">employees</span></label><input id="s_count" type="number" inputmode="decimal" value="12" min="0"></div><div><label for="s_growth">Room to grow (%)</label><input id="s_growth" type="number" inputmode="decimal" value="20" min="0" step="5"><div class="hint">Leases run several years. Many tenants plan for 10% to 25% growth.</div></div></div></div>
+      <div class="card res" id="s_out"></div>
+    </div>
+  </div>
+  <div class="tab" id="tab-loan" hidden>
+    <p class="fine" style="margin:0 0 14px;max-width:820px">Lenders size a commercial loan by income, not just by the price. Enter the property's NOI to see the largest loan it can support, how much you would put down, and your debt service coverage ratio (DSCR). Many lenders look for 1.20 to 1.35 or higher.</p>
+    <div class="two">
+      <div class="form-block"><h3>Purchase and loan</h3><div class="stack"><div class="stack g2"><div><label for="d_price">Purchase price, optional ($)</label><input id="d_price" type="number" inputmode="decimal" value="2000000" min="0" ></div><div><label for="d_noi">Net operating income ($)</label><input id="d_noi" type="number" inputmode="decimal" value="150000" min="0" ></div></div><div class="stack g2"><div><label for="d_rate">Interest rate (%)</label><input id="d_rate" type="number" inputmode="decimal" value="7" step="0.05" min="0"><div class="hint" id="d_ratehint">Loading current rates...</div></div><div><label for="d_amort">Amortization (years)</label><input id="d_amort" type="number" inputmode="decimal" value="25" min="0" ></div></div><div class="stack g2"><div><label for="d_dscr">Lender minimum DSCR</label><input id="d_dscr" type="number" inputmode="decimal" value="1.25" min="0" step="0.05"></div><div><label for="d_ltv">Maximum loan-to-value (%)</label><input id="d_ltv" type="number" inputmode="decimal" value="75" min="0" step="1"></div></div><div class="stack g2"><div><label for="d_down">Your down payment (%)</label><input id="d_down" type="number" inputmode="decimal" value="25" min="0" step="1"></div><div><label for="d_close">Closing costs (% of price)</label><input id="d_close" type="number" inputmode="decimal" value="2" min="0" step="0.25"></div></div></div></div>
+      <div class="card res" id="d_out"></div>
+    </div>
+  </div>
+  <div class="tab" id="tab-sell" hidden>
+    <p class="fine" style="margin:0 0 14px;max-width:820px">See what you could walk away with after commission, closing costs and your loan payoff, and a rough idea of the tax. Add your basis to see how much a 1031 exchange could defer.</p>
+    <div class="two">
+      <div class="form-block"><h3>Your sale</h3><div class="stack"><div class="stack g2"><div><label for="n_price">Expected sale price ($)</label><input id="n_price" type="number" inputmode="decimal" value="2000000" min="0" ></div><div><label for="n_payoff">Loan payoff ($)</label><input id="n_payoff" type="number" inputmode="decimal" value="800000" min="0" ></div></div><div class="stack g2"><div><label for="n_comm">Commission (%)</label><input id="n_comm" type="number" inputmode="decimal" value="5" min="0" step="0.25"></div><div><label for="n_close">Title and closing costs (% of price)</label><input id="n_close" type="number" inputmode="decimal" value="1" min="0" step="0.25"></div></div><div><label for="n_other">Other costs: repairs, prorations, legal ($)</label><input id="n_other" type="number" inputmode="decimal" value="0" min="0" ></div><div class="stack g2"><div><label for="n_basis">Original purchase price plus improvements, optional ($)</label><input id="n_basis" type="number" inputmode="decimal" value="1000000" min="0" ></div><div><label for="n_dep">Depreciation you have taken, optional ($)</label><input id="n_dep" type="number" inputmode="decimal" value="200000" min="0" ></div></div><div class="stack g2"><div><label for="n_ltcg">Capital gain tax rate (%)</label><input id="n_ltcg" type="number" inputmode="decimal" value="23.8" min="0" step="0.1"></div><div><label for="n_recap">Depreciation recapture rate (%)</label><input id="n_recap" type="number" inputmode="decimal" value="25" min="0" step="0.5"></div></div><div class="hint">The default 23.8% is the top federal rate, 20% plus 3.8% net investment income tax. Your rate may be lower. Texas has no state income tax. This is a rough estimate, not tax advice.</div></div></div>
+      <div class="card res" id="n_out"></div>
+    </div>
+  </div>
+
+  <div class="card section-gap" id="lead" style="max-width:760px">
+    <h3>Want Luis to look at your numbers?</h3>
+    <p class="fine" style="margin-top:0">Send what you just calculated and Luis will tell you what he sees, and what is available that fits. No obligation.</p>
+    <form id="leadForm">
+      <div class="grid">
+        <div><label for="lf1">First name</label><input id="lf1" name="firstname" required></div>
+        <div><label for="lf2">Last name</label><input id="lf2" name="lastname" required></div>
+        <div><label for="lf3">Email</label><input id="lf3" name="email" type="email" required></div>
+        <div><label for="lf4">Phone</label><input id="lf4" name="phone" type="tel"></div>
+      </div>
+      <div><label for="lf5">Anything to add? (optional)</label><textarea id="lf5" name="message" rows="3" placeholder="What you are looking for, area, timing"></textarea></div>
+      <button class="submit" type="submit">Send my numbers to Luis</button>
+      <div class="status-message" id="leadStatus"></div>
+    </form>
+  </div>
+
+  <p class="fine" style="margin-top:22px;max-width:860px">These tools are for general information and education only. They are not an appraisal, a broker price opinion, loan approval, or financial, tax or legal advice. Results depend on the numbers you enter, and the space-needed figures are planning rules of thumb. Confirm important numbers with your lender, accountant and attorney.</p>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script src="tools.js"></script>
+</body>
+</html>
