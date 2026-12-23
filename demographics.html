@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Demographics: Houston, Dallas, Austin, San Antonio and Surrounding Areas | OwnCommercial.ai</title>
+<meta name="description" content="Census demographics for Houston, Dallas-Fort Worth, Austin, San Antonio and surrounding counties and cities: population, growth, income, home values, rents, education and jobs. Compare any Texas places.">
+<link rel="canonical" href="https://owncommercial.ai/demographics.html">
+<meta property="og:title" content="Texas Demographics: Houston, Dallas, Austin, San Antonio and Surrounding Areas | OwnCommercial.ai"><meta property="og:description" content="Census demographics for Houston, Dallas-Fort Worth, Austin, San Antonio and surrounding counties and cities: population, growth, income, home values, rents, education and jobs. Compare any Texas places."><meta property="og:type" content="website"><meta property="og:url" content="https://owncommercial.ai/demographics.html">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tabbtn{border:1px solid var(--line);background:#0b1220;color:var(--muted);padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.tabbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.stack{display:grid;gap:14px}
+.stack.g2{grid-template-columns:1fr 1fr}.stack.g3{grid-template-columns:repeat(3,1fr)}
+.res .row,.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--accent2);text-align:right}
+.row.tot{border-top:1px solid #334155}.row.tot span,.row.tot b{font-weight:900;color:#fff}
+.big{font-size:38px;font-weight:900;color:var(--accent2);line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+h3{margin:0 0 14px}
+.hint{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:4px}#p_table td,#p_table th{text-align:right;padding:9px 10px;white-space:nowrap}#p_table td:first-child,#p_table th:first-child{text-align:left;position:sticky;left:0;background:#111827}#p_table tr.tot td{font-weight:900;color:#fff}#p_table td{border-bottom:1px solid var(--line)}
+td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
+td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
+.x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
+.btn2{display:inline-block;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+.warn{border:1px solid #b45309;background:#2a1a05;border-radius:14px;padding:14px 18px;margin-top:14px}
+.warn li{margin:6px 0;color:#fde68a;font-size:14px}
+.section-gap{margin-top:26px}
+@media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab:not([hidden]){display:block}#tab-quick,#tab-opex{display:none!important}}
+</style>
+<style>
+.kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi{background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .v{font-size:26px;font-weight:900;color:var(--accent2);line-height:1.15}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.dtable{min-width:900px}.dtable th,.dtable td{padding:10px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.dtable th:first-child,.dtable td:first-child{text-align:left;position:sticky;left:0;background:#111827;font-weight:700;z-index:1}
+.dtable tr.base td{color:var(--muted);font-style:italic}
+.dtable tr.tot td{font-weight:900;background:#0b1220}
+.dtable td a{color:var(--accent2)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.mcard{display:block;text-decoration:none;color:inherit;background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px}
+.mcard:hover{border-color:var(--accent)}
+.mcard h3{margin:0 0 6px}.mcard .sub2{color:var(--muted);font-size:14px;margin-bottom:12px}
+.mcard .stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mcard .stat b{color:var(--accent2)}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--accent2)}
+.hl{margin:0;padding-left:20px}.hl li{margin:8px 0;line-height:1.5}
+.cta-box{background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px}
+.cta-box a.cta{display:inline-block;margin:6px 10px 0 0}
+.cmpwrap{margin-top:14px}.cmpsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.win{color:#fff;font-weight:900}
+@media(max-width:850px){.kpis4,.mgrid,.cmpsel{grid-template-columns:1fr 1fr}.cmpsel{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis4{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px}.kpi .v{font-size:20px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E3Y0C78PPT');</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav><a href="index.html">Buy / Lease</a><a href="listings.html">Availability</a><a href="underwrite.html">Underwriting</a><a href="tools.html">Tools</a><a href="demographics.html">Demographics</a><a href="calculator.html">Own vs. Rent</a><a href="news.html">News</a><a href="sell.html">Sell</a></nav>
+</header>
+
+<section class="section" id="demoApp">
+  <p class="eyebrow">Market Demographics</p>
+  <h1>Texas demographics for commercial real estate</h1>
+  <p class="sub">Population, growth, household income, home values, rents, education and jobs for Houston, Dallas-Fort Worth, Austin, San Antonio and the counties and suburbs around them, plus El Paso, the Rio Grande Valley, Lubbock and other major Texas markets. Data comes straight from the U.S. Census Bureau.</p>
+  <div class="mgrid"><a class="mcard" href="demographics/houston.html"><h3>Houston area</h3><div class="sub2">9 counties · 17 cities and suburbs</div>
+<div class="stat"><span>Population (2025 est.)</span><b>7,875,139</b></div><div class="stat"><span>Growth since 2020</span><b>+10.6%</b></div>
+<div class="stat"><span>Median household income*</span><b>$83,363</b></div><div class="stat"><span>Median home value*</span><b>$296,800</b></div>
+<div class="stat"><span>Jobs (2023)</span><b>2,861,722</b></div></a><a class="mcard" href="demographics/dallas-fort-worth.html"><h3>Dallas-Fort Worth area</h3><div class="sub2">11 counties · 24 cities and suburbs</div>
+<div class="stat"><span>Population (2025 est.)</span><b>8,477,157</b></div><div class="stat"><span>Growth since 2020</span><b>+11.0%</b></div>
+<div class="stat"><span>Median household income*</span><b>$91,818</b></div><div class="stat"><span>Median home value*</span><b>$353,537</b></div>
+<div class="stat"><span>Jobs (2023)</span><b>3,594,749</b></div></a><a class="mcard" href="demographics/austin.html"><h3>Austin area</h3><div class="sub2">5 counties · 12 cities and suburbs</div>
+<div class="stat"><span>Population (2025 est.)</span><b>2,620,945</b></div><div class="stat"><span>Growth since 2020</span><b>+14.8%</b></div>
+<div class="stat"><span>Median household income*</span><b>$100,540</b></div><div class="stat"><span>Median home value*</span><b>$478,675</b></div>
+<div class="stat"><span>Jobs (2023)</span><b>1,042,004</b></div></a><a class="mcard" href="demographics/san-antonio.html"><h3>San Antonio area</h3><div class="sub2">8 counties · 11 cities and suburbs</div>
+<div class="stat"><span>Population (2025 est.)</span><b>2,813,140</b></div><div class="stat"><span>Growth since 2020</span><b>+10.0%</b></div>
+<div class="stat"><span>Median household income*</span><b>$77,186</b></div><div class="stat"><span>Median home value*</span><b>$281,150</b></div>
+<div class="stat"><span>Jobs (2023)</span><b>980,355</b></div></a><a class="mcard" href="demographics/other-texas-markets.html"><h3>Other major Texas markets</h3><div class="sub2">15 counties · 14 cities and suburbs</div>
+<div class="stat"><span>Population (2025 est.)</span><b>5,252,887</b></div><div class="stat"><span>Growth since 2020</span><b>+4.2%</b></div>
+<div class="stat"><span>Median household income*</span><b>$62,855</b></div><div class="stat"><span>Median home value*</span><b>$197,821</b></div>
+<div class="stat"><span>Jobs (2023)</span><b>1,738,073</b></div></a></div>
+  <p class="fine">* Weighted averages of county figures, so approximate. Open a market for every county and city.</p>
+
+  <h2 style="margin-top:34px">Markets side by side</h2>
+  <div class="tblwrap"><table class="dtable" style="min-width:860px"><thead><tr><th>Market</th><th>Population (2025 est.)</th><th>Change since 2020</th><th>Households</th><th>Median household income*</th><th>Median home value*</th><th>Median rent*</th><th>Bachelor's or higher*</th><th>Hispanic or Latino*</th><th>Jobs (2023)</th><th>Employer businesses</th></tr></thead><tbody><tr><td><a href='demographics/houston.html'>Houston</a></td><td>7,875,139</td><td>+10.6%</td><td>2,650,858</td><td>$83,363</td><td>$296,800</td><td>$1,455</td><td>36.1%</td><td>40.1%</td><td>2,861,722</td><td>161,797</td></tr><tr><td><a href='demographics/dallas-fort-worth.html'>Dallas-Fort Worth</a></td><td>8,477,157</td><td>+11.0%</td><td>2,891,725</td><td>$91,818</td><td>$353,537</td><td>$1,617</td><td>39.4%</td><td>30.9%</td><td>3,594,749</td><td>189,739</td></tr><tr><td><a href='demographics/austin.html'>Austin</a></td><td>2,620,945</td><td>+14.8%</td><td>989,434</td><td>$100,540</td><td>$478,675</td><td>$1,710</td><td>50.5%</td><td>33.5%</td><td>1,042,004</td><td>66,280</td></tr><tr><td><a href='demographics/san-antonio.html'>San Antonio</a></td><td>2,813,140</td><td>+10.0%</td><td>967,488</td><td>$77,186</td><td>$281,150</td><td>$1,373</td><td>32.3%</td><td>55.6%</td><td>980,355</td><td>52,088</td></tr><tr><td><a href='demographics/other-texas-markets.html'>Other Texas markets</a></td><td>5,252,887</td><td>+4.2%</td><td>1,785,438</td><td>$62,855</td><td>$197,821</td><td>$1,119</td><td>25.5%</td><td>62.1%</td><td>1,738,073</td><td>104,501</td></tr><tr class='base'><td>Texas</td><td>31,709,821</td><td>+8.8%</td><td>10,992,816</td><td>$78,476</td><td>$283,800</td><td>$1,403</td><td>33.8%</td><td>40.9%</td><td>12,012,629</td><td>670,878</td></tr><tr class='base'><td>United States</td><td>341,784,857</td><td>+3.1%</td><td>129,227,496</td><td>$80,734</td><td>$332,700</td><td>$1,413</td><td>35.7%</td><td>20.5%</td><td>139,831,742</td><td>8,361,342</td></tr></tbody></table></div>
+
+  <div class="card section-gap" id="compare">
+    <h3>Compare any places</h3>
+    <p class="fine" style="margin-top:0">Pick up to three Texas counties or cities and see them side by side. The Texas and U.S. figures are included for reference.</p>
+    <div class="cmpsel">
+      <div><label for="cmpA">First place</label><select id="cmpA"></select></div>
+      <div><label for="cmpB">Second place</label><select id="cmpB"></select></div>
+      <div><label for="cmpC">Third place (optional)</label><select id="cmpC"></select></div>
+    </div>
+    <div class="cmpwrap tblwrap" id="cmpOut"></div>
+  </div>
+  <div class="cta-box"><h3 style="margin-top:0">Looking for space in this market?</h3><p>Tell Luis the type of space, size and area. He will come back with options and explain what to expect on rent, terms and timing. No obligation.</p><a class="cta" href="/index.html#intake">Get started</a><a class="cta" style="background:#1e293b" href="/tools.html">Run the numbers</a><a class="cta" style="background:#1e293b" href="tel:+17134312622">Call 713-431-2622</a></div>
+  <p class="fine" style="max-width:900px;margin-top:18px">Source: U.S. Census Bureau QuickFacts, retrieved December 23, 2026. Population is the Vintage 2025 estimate for July 1, 2025, compared with the April 2020 estimates base. Income, housing, education and language figures are American Community Survey 5-year estimates for 2020 to 2024 (income in 2024 dollars). Jobs, employer establishments and payroll are County Business Patterns for 2023. Retail sales are from the 2022 Economic Census. Survey estimates carry margins of error, especially for smaller places. "n/a" means the Census Bureau did not publish the figure for that place. Area totals add up the counties listed, and averages shown for an area are weighted averages of the county figures, so treat them as approximations. These numbers are for general information and are not an appraisal or investment advice.</p>
+</section>
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script src="demographics.js"></script>
+</body>
+</html>

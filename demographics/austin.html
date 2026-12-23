@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austin Demographics: Population, Income, Jobs and Growth | OwnCommercial.ai</title>
+<meta name="description" content="Austin area demographics from the U.S. Census Bureau: population, growth, household income, home values, rents, education and jobs for 5 counties and 12 cities and suburbs.">
+<link rel="canonical" href="https://owncommercial.ai/demographics/austin.html">
+<meta property="og:title" content="Austin Demographics: Population, Income, Jobs and Growth | OwnCommercial.ai"><meta property="og:description" content="Austin area demographics from the U.S. Census Bureau: population, growth, household income, home values, rents, education and jobs for 5 counties and 12 cities and suburbs."><meta property="og:type" content="website"><meta property="og:url" content="https://owncommercial.ai/demographics/austin.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tabbtn{border:1px solid var(--line);background:#0b1220;color:var(--muted);padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.tabbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.stack{display:grid;gap:14px}
+.stack.g2{grid-template-columns:1fr 1fr}.stack.g3{grid-template-columns:repeat(3,1fr)}
+.res .row,.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--accent2);text-align:right}
+.row.tot{border-top:1px solid #334155}.row.tot span,.row.tot b{font-weight:900;color:#fff}
+.big{font-size:38px;font-weight:900;color:var(--accent2);line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+h3{margin:0 0 14px}
+.hint{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:4px}#p_table td,#p_table th{text-align:right;padding:9px 10px;white-space:nowrap}#p_table td:first-child,#p_table th:first-child{text-align:left;position:sticky;left:0;background:#111827}#p_table tr.tot td{font-weight:900;color:#fff}#p_table td{border-bottom:1px solid var(--line)}
+td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
+td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
+.x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
+.btn2{display:inline-block;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+.warn{border:1px solid #b45309;background:#2a1a05;border-radius:14px;padding:14px 18px;margin-top:14px}
+.warn li{margin:6px 0;color:#fde68a;font-size:14px}
+.section-gap{margin-top:26px}
+@media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab:not([hidden]){display:block}#tab-quick,#tab-opex{display:none!important}}
+</style>
+<style>
+.kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi{background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .v{font-size:26px;font-weight:900;color:var(--accent2);line-height:1.15}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.dtable{min-width:900px}.dtable th,.dtable td{padding:10px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.dtable th:first-child,.dtable td:first-child{text-align:left;position:sticky;left:0;background:#111827;font-weight:700;z-index:1}
+.dtable tr.base td{color:var(--muted);font-style:italic}
+.dtable tr.tot td{font-weight:900;background:#0b1220}
+.dtable td a{color:var(--accent2)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.mcard{display:block;text-decoration:none;color:inherit;background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px}
+.mcard:hover{border-color:var(--accent)}
+.mcard h3{margin:0 0 6px}.mcard .sub2{color:var(--muted);font-size:14px;margin-bottom:12px}
+.mcard .stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mcard .stat b{color:var(--accent2)}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--accent2)}
+.hl{margin:0;padding-left:20px}.hl li{margin:8px 0;line-height:1.5}
+.cta-box{background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px}
+.cta-box a.cta{display:inline-block;margin:6px 10px 0 0}
+.cmpwrap{margin-top:14px}.cmpsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.win{color:#fff;font-weight:900}
+@media(max-width:850px){.kpis4,.mgrid,.cmpsel{grid-template-columns:1fr 1fr}.cmpsel{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis4{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px}.kpi .v{font-size:20px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E3Y0C78PPT');</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav><a href="../index.html">Buy / Lease</a><a href="../listings.html">Availability</a><a href="../underwrite.html">Underwriting</a><a href="../tools.html">Tools</a><a href="../demographics.html">Demographics</a><a href="../calculator.html">Own vs. Rent</a><a href="../news.html">News</a><a href="../sell.html">Sell</a></nav>
+</header>
+
+<section class="section">
+  <div class="crumbs"><a href="/index.html">Home</a> / <a href="/demographics.html">Demographics</a> / Austin</div>
+  <p class="eyebrow">Market Demographics</p>
+  <h1>Austin area demographics</h1>
+  <p class="sub">Travis County and the counties around it, from Round Rock, Cedar Park and Georgetown in the north to Kyle, Buda and San Marcos along I-35 to the south. Figures come from the U.S. Census Bureau (retrieved December 23, 2026).</p>
+  <div class="kpis4"><div class="kpi"><div class="v">2,620,945</div><div class="l">Population, 2025 estimate</div></div><div class="kpi"><div class="v">+14.8%</div><div class="l">Growth since 2020 (Texas +8.8%)</div></div><div class="kpi"><div class="v">989,434</div><div class="l">Households</div></div><div class="kpi"><div class="v">$100,540</div><div class="l">Median household income (weighted avg.)</div></div><div class="kpi"><div class="v">$478,675</div><div class="l">Median home value (weighted avg.)</div></div><div class="kpi"><div class="v">$1,710</div><div class="l">Median monthly rent (weighted avg.)</div></div><div class="kpi"><div class="v">1,042,004</div><div class="l">Jobs at employer businesses, 2023</div></div><div class="kpi"><div class="v">66,280</div><div class="l">Employer businesses, 2023</div></div></div>
+  <div class="card"><h3>Highlights</h3><ul class="hl"><li><b>Largest county:</b> Travis with 1,389,670 people.</li><li><b>Fastest-growing county (over 50,000 people):</b> Hays, up 26.3% since April 2020 (Texas overall: 8.8%).</li><li><b>Highest median household income:</b> Williamson County at $111,340 (Texas: $78,476).</li><li><b>Largest job base:</b> Travis County with 736,608 jobs at employer businesses in 2023.</li><li><b>Home values range</b> from $240,500 (Caldwell County) to $523,000 (Travis County), a rough guide to the income and spending power around a site.</li><li><b>Fastest-growing city (20,000+ people):</b> Hutto, up 66.9% since 2020.</li></ul></div>
+  <h2 style="margin-top:30px">Counties</h2>
+  <p class="fine">Area total for the 5 counties listed: 2,620,945 people, 989,434 households, 1,042,004 jobs, $57.1B in 2022 retail sales.</p>
+  <div class="tblwrap"><table class="dtable"><thead><tr><th>County</th><th>Population (2025 est.)</th><th>Change since 2020</th><th>Households</th><th>Median household income</th><th>Median home value</th><th>Median rent</th><th>Bachelor's degree or higher</th><th>Hispanic or Latino</th><th>Jobs (2023)</th><th>Employer businesses</th><th>Retail sales per person</th></tr></thead><tbody><tr><td>Travis</td><td>1,389,670</td><td>+7.7%</td><td>583,747</td><td>$99,611</td><td>$523,000</td><td>$1,744</td><td>56.6%</td><td>33.9%</td><td>736,608</td><td>42,837</td><td>$24,046</td></tr><tr><td>Williamson</td><td>752,827</td><td>+23.6%</td><td>252,323</td><td>$111,340</td><td>$447,000</td><td>$1,796</td><td>48.4%</td><td>25.6%</td><td>203,878</td><td>15,041</td><td>$24,362</td></tr><tr><td>Hays</td><td>304,390</td><td>+26.3%</td><td>99,849</td><td>$89,097</td><td>$399,800</td><td>$1,495</td><td>43.2%</td><td>40.9%</td><td>76,995</td><td>5,891</td><td>$23,260</td></tr><tr><td>Bastrop</td><td>118,908</td><td>+22.3%</td><td>36,868</td><td>$86,226</td><td>$314,800</td><td>$1,410</td><td>25.0%</td><td>48.1%</td><td>17,763</td><td>1,778</td><td>$18,857</td></tr><tr><td>Caldwell</td><td>55,150</td><td>+20.2%</td><td>16,647</td><td>$69,758</td><td>$240,500</td><td>$1,173</td><td>19.3%</td><td>58.8%</td><td>6,760</td><td>733</td><td>$12,047</td></tr><tr class='base'><td>Texas</td><td>31,709,821</td><td>+8.8%</td><td>10,992,816</td><td>$78,476</td><td>$283,800</td><td>$1,403</td><td>33.8%</td><td>40.9%</td><td>12,012,629</td><td>670,878</td><td>$20,252</td></tr><tr class='base'><td>United States</td><td>341,784,857</td><td>+3.1%</td><td>129,227,496</td><td>$80,734</td><td>$332,700</td><td>$1,413</td><td>35.7%</td><td>20.5%</td><td>139,831,742</td><td>8,361,342</td><td>$20,928</td></tr></tbody></table></div>
+  <h2 style="margin-top:30px">Cities and suburbs</h2>
+  <div class="tblwrap"><table class="dtable" style="min-width:820px"><thead><tr><th>City or suburb</th><th>Population</th><th>Change since 2020</th><th>Households</th><th>Median household income</th><th>Median home value</th><th>Median rent</th><th>Bachelor's degree or higher</th><th>Hispanic or Latino</th><th>Own their home</th></tr></thead><tbody><tr><td>Austin</td><td>1,002,632</td><td>+4.6%</td><td>456,113</td><td>$93,658</td><td>$555,300</td><td>$1,729</td><td>59.6%</td><td>31.9%</td><td>43.4%</td></tr><tr><td>Round Rock</td><td>141,282</td><td>+18.2%</td><td>48,647</td><td>$99,287</td><td>$418,600</td><td>$1,763</td><td>44.8%</td><td>29.7%</td><td>55.5%</td></tr><tr><td>Cedar Park</td><td>79,032</td><td>+1.8%</td><td>28,863</td><td>$129,545</td><td>$513,600</td><td>$1,846</td><td>55.6%</td><td>17.9%</td><td>66.7%</td></tr><tr><td>Georgetown</td><td>106,907</td><td>+58.5%</td><td>35,400</td><td>$95,062</td><td>$429,100</td><td>$1,795</td><td>47.8%</td><td>21.3%</td><td>69.5%</td></tr><tr><td>Pflugerville</td><td>68,316</td><td>+4.8%</td><td>24,427</td><td>$117,799</td><td>$402,400</td><td>$1,932</td><td>43.0%</td><td>33.5%</td><td>69.9%</td></tr><tr><td>San Marcos</td><td>77,830</td><td>+14.9%</td><td>28,013</td><td>$51,281</td><td>$310,400</td><td>$1,322</td><td>38.3%</td><td>42.2%</td><td>30.8%</td></tr><tr><td>Kyle</td><td>69,917</td><td>+53.0%</td><td>20,714</td><td>$90,323</td><td>$334,600</td><td>$1,752</td><td>31.0%</td><td>51.8%</td><td>67.1%</td></tr><tr><td>Leander</td><td>91,132</td><td>+53.8%</td><td>26,326</td><td>$139,048</td><td>$506,200</td><td>$1,939</td><td>53.3%</td><td>24.0%</td><td>73.4%</td></tr><tr><td>Hutto</td><td>46,048</td><td>+66.9%</td><td>11,778</td><td>$118,834</td><td>$365,700</td><td>$2,255</td><td>36.3%</td><td>32.1%</td><td>79.6%</td></tr><tr><td>Buda</td><td>16,166</td><td>+6.8%</td><td>6,058</td><td>$123,766</td><td>$446,600</td><td>$1,852</td><td>50.1%</td><td>30.5%</td><td>76.6%</td></tr><tr><td>Bastrop</td><td>13,383</td><td>+38.2%</td><td>4,917</td><td>$81,551</td><td>$339,600</td><td>$1,443</td><td>35.0%</td><td>29.7%</td><td>56.1%</td></tr><tr><td>Lakeway</td><td>19,027</td><td>-0.9%</td><td>7,831</td><td>$190,060</td><td>$841,300</td><td>$2,981</td><td>74.0%</td><td>10.8%</td><td>86.3%</td></tr></tbody></table></div>
+  <div class="card" style="margin-top:26px"><h3>How to read these numbers for commercial space</h3>
+    <p style="margin:0 0 10px">Population and household growth show where customers and employees are moving. Median household income, home values and rents show spending power around a site. Bachelor's degree share and jobs help with office and medical demand, and jobs and establishments help with industrial and service demand. Use them alongside traffic counts, nearby tenants and the asking rent, not instead of them.</p>
+    <p class="fine" style="margin:0">See what is available here on the <a href="/listings.html" style="color:var(--accent2)">availability map</a>, or browse <a href="/areas.html" style="color:var(--accent2)">commercial space by area</a>.</p></div>
+  <div class="cta-box"><h3 style="margin-top:0">Looking for space in this market?</h3><p>Tell Luis the type of space, size and area. He will come back with options and explain what to expect on rent, terms and timing. No obligation.</p><a class="cta" href="/index.html#intake">Get started</a><a class="cta" style="background:#1e293b" href="/tools.html">Run the numbers</a><a class="cta" style="background:#1e293b" href="tel:+17134312622">Call 713-431-2622</a></div>
+  <div class="card" style="margin-top:26px"><h3>Other markets</h3><p style="margin:0"><a href="/demographics/houston.html" style="color:var(--accent2)">Houston</a> · <a href="/demographics/dallas-fort-worth.html" style="color:var(--accent2)">Dallas-Fort Worth</a> · <a href="/demographics/san-antonio.html" style="color:var(--accent2)">San Antonio</a> · <a href="/demographics/other-texas-markets.html" style="color:var(--accent2)">Other Texas markets</a></p></div>
+  <p class="fine" style="max-width:900px;margin-top:18px">Source: U.S. Census Bureau QuickFacts, retrieved December 23, 2026. Population is the Vintage 2025 estimate for July 1, 2025, compared with the April 2020 estimates base. Income, housing, education and language figures are American Community Survey 5-year estimates for 2020 to 2024 (income in 2024 dollars). Jobs, employer establishments and payroll are County Business Patterns for 2023. Retail sales are from the 2022 Economic Census. Survey estimates carry margins of error, especially for smaller places. "n/a" means the Census Bureau did not publish the figure for that place. Area totals add up the counties listed, and averages shown for an area are weighted averages of the county figures, so treat them as approximations. These numbers are for general information and are not an appraisal or investment advice.</p>
+</section>
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="../legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="../legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dallas-Fort Worth Demographics: Population, Income, Jobs and Growth | OwnCommercial.ai</title>
+<meta name="description" content="Dallas-Fort Worth area demographics from the U.S. Census Bureau: population, growth, household income, home values, rents, education and jobs for 11 counties and 24 cities and suburbs.">
+<link rel="canonical" href="https://owncommercial.ai/demographics/dallas-fort-worth.html">
+<meta property="og:title" content="Dallas-Fort Worth Demographics: Population, Income, Jobs and Growth | OwnCommercial.ai"><meta property="og:description" content="Dallas-Fort Worth area demographics from the U.S. Census Bureau: population, growth, household income, home values, rents, education and jobs for 11 counties and 24 cities and suburbs."><meta property="og:type" content="website"><meta property="og:url" content="https://owncommercial.ai/demographics/dallas-fort-worth.html">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 20px}
+.tabbtn{border:1px solid var(--line);background:#0b1220;color:var(--muted);padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.tabbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.stack{display:grid;gap:14px}
+.stack.g2{grid-template-columns:1fr 1fr}.stack.g3{grid-template-columns:repeat(3,1fr)}
+.res .row,.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--accent2);text-align:right}
+.row.tot{border-top:1px solid #334155}.row.tot span,.row.tot b{font-weight:900;color:#fff}
+.big{font-size:38px;font-weight:900;color:var(--accent2);line-height:1.1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+h3{margin:0 0 14px}
+.hint{color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);text-align:left;padding:8px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:4px}#p_table td,#p_table th{text-align:right;padding:9px 10px;white-space:nowrap}#p_table td:first-child,#p_table th:first-child{text-align:left;position:sticky;left:0;background:#111827}#p_table tr.tot td{font-weight:900;color:#fff}#p_table td{border-bottom:1px solid var(--line)}
+td input,td select{padding:10px;font-size:14px;border-radius:10px;min-width:90px}
+td input.rn{min-width:170px}td.ck{text-align:center}td.ck input{width:auto;min-width:0;transform:scale(1.3)}
+.x{background:transparent;border:0;color:#f87171;font-size:24px;cursor:pointer;padding:0 8px}
+.btn2{display:inline-block;background:#1e293b;color:#fff;border:1px solid #334155;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+.warn{border:1px solid #b45309;background:#2a1a05;border-radius:14px;padding:14px 18px;margin-top:14px}
+.warn li{margin:6px 0;color:#fde68a;font-size:14px}
+.section-gap{margin-top:26px}
+@media(max-width:850px){.two,.stack.g2,.stack.g3,.kpis{grid-template-columns:1fr}}
+@media print{header,footer,.tabs,.noprint,#lead{display:none!important}body{background:#fff;color:#000}.card,.form-block{background:#fff;border:1px solid #999;box-shadow:none}.row b,.big{color:#000}.tab:not([hidden]){display:block}#tab-quick,#tab-opex{display:none!important}}
+</style>
+<style>
+.kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.kpi{background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .v{font-size:26px;font-weight:900;color:var(--accent2);line-height:1.15}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.dtable{min-width:900px}.dtable th,.dtable td{padding:10px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.dtable th:first-child,.dtable td:first-child{text-align:left;position:sticky;left:0;background:#111827;font-weight:700;z-index:1}
+.dtable tr.base td{color:var(--muted);font-style:italic}
+.dtable tr.tot td{font-weight:900;background:#0b1220}
+.dtable td a{color:var(--accent2)}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.mcard{display:block;text-decoration:none;color:inherit;background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px}
+.mcard:hover{border-color:var(--accent)}
+.mcard h3{margin:0 0 6px}.mcard .sub2{color:var(--muted);font-size:14px;margin-bottom:12px}
+.mcard .stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.mcard .stat b{color:var(--accent2)}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--accent2)}
+.hl{margin:0;padding-left:20px}.hl li{margin:8px 0;line-height:1.5}
+.cta-box{background:#111827;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px}
+.cta-box a.cta{display:inline-block;margin:6px 10px 0 0}
+.cmpwrap{margin-top:14px}.cmpsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.win{color:#fff;font-weight:900}
+@media(max-width:850px){.kpis4,.mgrid,.cmpsel{grid-template-columns:1fr 1fr}.cmpsel{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis4{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px}.kpi .v{font-size:20px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E3Y0C78PPT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E3Y0C78PPT');</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html" style="color:inherit;text-decoration:none">OwnCommercial<span>.ai</span></a>
+  <nav><a href="../index.html">Buy / Lease</a><a href="../listings.html">Availability</a><a href="../underwrite.html">Underwriting</a><a href="../tools.html">Tools</a><a href="../demographics.html">Demographics</a><a href="../calculator.html">Own vs. Rent</a><a href="../news.html">News</a><a href="../sell.html">Sell</a></nav>
+</header>
+
+<section class="section">
+  <div class="crumbs"><a href="/index.html">Home</a> / <a href="/demographics.html">Demographics</a> / Dallas-Fort Worth</div>
+  <p class="eyebrow">Market Demographics</p>
+  <h1>Dallas-Fort Worth area demographics</h1>
+  <p class="sub">Dallas and Tarrant counties plus the fast-growing suburban counties around them, including Collin (Plano, Frisco, McKinney), Denton and Rockwall. Figures come from the U.S. Census Bureau (retrieved December 23, 2026).</p>
+  <div class="kpis4"><div class="kpi"><div class="v">8,477,157</div><div class="l">Population, 2025 estimate</div></div><div class="kpi"><div class="v">+11.0%</div><div class="l">Growth since 2020 (Texas +8.8%)</div></div><div class="kpi"><div class="v">2,891,725</div><div class="l">Households</div></div><div class="kpi"><div class="v">$91,818</div><div class="l">Median household income (weighted avg.)</div></div><div class="kpi"><div class="v">$353,537</div><div class="l">Median home value (weighted avg.)</div></div><div class="kpi"><div class="v">$1,617</div><div class="l">Median monthly rent (weighted avg.)</div></div><div class="kpi"><div class="v">3,594,749</div><div class="l">Jobs at employer businesses, 2023</div></div><div class="kpi"><div class="v">189,739</div><div class="l">Employer businesses, 2023</div></div></div>
+  <div class="card"><h3>Highlights</h3><ul class="hl"><li><b>Largest county:</b> Dallas with 2,661,397 people.</li><li><b>Fastest-growing county (over 50,000 people):</b> Kaufman, up 44.0% since April 2020 (Texas overall: 8.8%).</li><li><b>Highest median household income:</b> Rockwall County at $127,981 (Texas: $78,476).</li><li><b>Largest job base:</b> Dallas County with 1,648,702 jobs at employer businesses in 2023.</li><li><b>Home values range</b> from $241,700 (Hunt County) to $475,600 (Collin County), a rough guide to the income and spending power around a site.</li><li><b>Fastest-growing city (20,000+ people):</b> Weatherford, up 31.6% since 2020.</li></ul></div>
+  <h2 style="margin-top:30px">Counties</h2>
+  <p class="fine">Area total for the 11 counties listed: 8,477,157 people, 2,891,725 households, 3,594,749 jobs, $176.6B in 2022 retail sales.</p>
+  <div class="tblwrap"><table class="dtable"><thead><tr><th>County</th><th>Population (2025 est.)</th><th>Change since 2020</th><th>Households</th><th>Median household income</th><th>Median home value</th><th>Median rent</th><th>Bachelor's degree or higher</th><th>Hispanic or Latino</th><th>Jobs (2023)</th><th>Employer businesses</th><th>Retail sales per person</th></tr></thead><tbody><tr><td>Dallas</td><td>2,661,397</td><td>+1.9%</td><td>982,737</td><td>$76,547</td><td>$303,000</td><td>$1,565</td><td>35.7%</td><td>43.4%</td><td>1,648,702</td><td>71,182</td><td>$25,520</td></tr><tr><td>Tarrant</td><td>2,248,466</td><td>+6.5%</td><td>782,419</td><td>$84,207</td><td>$323,900</td><td>$1,547</td><td>34.8%</td><td>31.9%</td><td>882,289</td><td>47,656</td><td>$22,293</td></tr><tr><td>Collin</td><td>1,297,179</td><td>+21.7%</td><td>416,646</td><td>$121,600</td><td>$475,600</td><td>$1,859</td><td>56.2%</td><td>16.6%</td><td>528,596</td><td>31,012</td><td>$23,360</td></tr><tr><td>Denton</td><td>1,069,346</td><td>+18.0%</td><td>360,392</td><td>$111,498</td><td>$437,200</td><td>$1,728</td><td>49.4%</td><td>21.2%</td><td>280,349</td><td>20,025</td><td>$16,458</td></tr><tr><td>Rockwall</td><td>140,738</td><td>+30.5%</td><td>41,237</td><td>$127,981</td><td>$415,500</td><td>$1,992</td><td>44.5%</td><td>22.0%</td><td>35,020</td><td>2,986</td><td>$26,735</td></tr><tr><td>Kaufman</td><td>209,235</td><td>+44.0%</td><td>50,990</td><td>$89,485</td><td>$320,900</td><td>$1,554</td><td>26.5%</td><td>29.7%</td><td>34,851</td><td>2,500</td><td>$13,548</td></tr><tr><td>Ellis</td><td>240,867</td><td>+25.2%</td><td>71,759</td><td>$99,595</td><td>$348,600</td><td>$1,594</td><td>30.1%</td><td>29.6%</td><td>53,171</td><td>3,808</td><td>$15,070</td></tr><tr><td>Johnson</td><td>218,048</td><td>+21.1%</td><td>65,507</td><td>$84,859</td><td>$285,900</td><td>$1,398</td><td>25.2%</td><td>27.5%</td><td>46,141</td><td>3,465</td><td>$17,169</td></tr><tr><td>Parker</td><td>184,767</td><td>+24.6%</td><td>56,437</td><td>$104,443</td><td>$375,900</td><td>$1,500</td><td>32.3%</td><td>16.6%</td><td>37,874</td><td>3,647</td><td>$21,178</td></tr><tr><td>Hunt</td><td>123,336</td><td>+23.4%</td><td>38,466</td><td>$71,938</td><td>$241,700</td><td>$1,222</td><td>22.6%</td><td>24.6%</td><td>27,606</td><td>1,854</td><td>$16,789</td></tr><tr><td>Wise</td><td>83,778</td><td>+22.1%</td><td>25,135</td><td>$93,421</td><td>$304,900</td><td>$1,299</td><td>22.2%</td><td>22.6%</td><td>20,150</td><td>1,604</td><td>$19,456</td></tr><tr class='base'><td>Texas</td><td>31,709,821</td><td>+8.8%</td><td>10,992,816</td><td>$78,476</td><td>$283,800</td><td>$1,403</td><td>33.8%</td><td>40.9%</td><td>12,012,629</td><td>670,878</td><td>$20,252</td></tr><tr class='base'><td>United States</td><td>341,784,857</td><td>+3.1%</td><td>129,227,496</td><td>$80,734</td><td>$332,700</td><td>$1,413</td><td>35.7%</td><td>20.5%</td><td>139,831,742</td><td>8,361,342</td><td>$20,928</td></tr></tbody></table></div>
+  <h2 style="margin-top:30px">Cities and suburbs</h2>
+  <div class="tblwrap"><table class="dtable" style="min-width:820px"><thead><tr><th>City or suburb</th><th>Population</th><th>Change since 2020</th><th>Households</th><th>Median household income</th><th>Median home value</th><th>Median rent</th><th>Bachelor's degree or higher</th><th>Hispanic or Latino</th><th>Own their home</th></tr></thead><tbody><tr><td>Dallas</td><td>1,329,491</td><td>+1.9%</td><td>533,915</td><td>$70,518</td><td>$320,700</td><td>$1,472</td><td>38.2%</td><td>42.6%</td><td>42.4%</td></tr><tr><td>Fort Worth</td><td>1,028,117</td><td>+11.9%</td><td>342,126</td><td>$79,507</td><td>$303,000</td><td>$1,509</td><td>32.0%</td><td>34.6%</td><td>57.0%</td></tr><tr><td>Arlington</td><td>402,134</td><td>+2.0%</td><td>142,455</td><td>$75,171</td><td>$304,700</td><td>$1,470</td><td>32.6%</td><td>32.2%</td><td>54.3%</td></tr><tr><td>Plano</td><td>293,028</td><td>+2.6%</td><td>112,438</td><td>$112,253</td><td>$465,900</td><td>$1,841</td><td>60.5%</td><td>16.7%</td><td>56.9%</td></tr><tr><td>Irving</td><td>257,076</td><td>+0.1%</td><td>94,845</td><td>$81,830</td><td>$315,600</td><td>$1,619</td><td>42.4%</td><td>43.4%</td><td>38.1%</td></tr><tr><td>Garland</td><td>249,625</td><td>+1.4%</td><td>81,954</td><td>$76,320</td><td>$270,800</td><td>$1,641</td><td>25.4%</td><td>45.7%</td><td>61.6%</td></tr><tr><td>Frisco</td><td>236,955</td><td>+18.2%</td><td>77,208</td><td>$150,212</td><td>$642,100</td><td>$2,014</td><td>67.5%</td><td>12.7%</td><td>65.9%</td></tr><tr><td>McKinney</td><td>236,001</td><td>+20.8%</td><td>74,072</td><td>$124,215</td><td>$471,800</td><td>$1,901</td><td>54.1%</td><td>17.2%</td><td>63.8%</td></tr><tr><td>Grand Prairie</td><td>209,434</td><td>+6.8%</td><td>68,406</td><td>$81,619</td><td>$295,500</td><td>$1,629</td><td>30.0%</td><td>46.6%</td><td>58.7%</td></tr><tr><td>Denton</td><td>169,431</td><td>+21.1%</td><td>56,664</td><td>$76,019</td><td>$348,200</td><td>$1,420</td><td>41.7%</td><td>25.9%</td><td>50.0%</td></tr><tr><td>Mesquite</td><td>150,693</td><td>+0.3%</td><td>50,171</td><td>$72,537</td><td>$245,700</td><td>$1,513</td><td>19.6%</td><td>44.0%</td><td>62.8%</td></tr><tr><td>Carrollton</td><td>134,562</td><td>+0.8%</td><td>51,995</td><td>$101,396</td><td>$381,000</td><td>$1,735</td><td>45.2%</td><td>32.3%</td><td>58.5%</td></tr><tr><td>Richardson</td><td>118,542</td><td>-0.8%</td><td>45,818</td><td>$98,111</td><td>$431,400</td><td>$1,857</td><td>57.0%</td><td>18.3%</td><td>50.7%</td></tr><tr><td>Lewisville</td><td>139,006</td><td>+10.6%</td><td>51,915</td><td>$89,233</td><td>$378,500</td><td>$1,670</td><td>40.7%</td><td>27.5%</td><td>46.3%</td></tr><tr><td>Allen</td><td>113,447</td><td>+8.4%</td><td>37,243</td><td>$130,901</td><td>$464,100</td><td>$1,932</td><td>57.5%</td><td>12.6%</td><td>69.4%</td></tr><tr><td>Flower Mound</td><td>79,540</td><td>+4.7%</td><td>28,128</td><td>$161,235</td><td>$560,200</td><td>$2,231</td><td>65.5%</td><td>12.8%</td><td>82.5%</td></tr><tr><td>Rockwall</td><td>53,980</td><td>+14.1%</td><td>18,273</td><td>$115,580</td><td>$411,700</td><td>$1,947</td><td>48.6%</td><td>15.8%</td><td>72.5%</td></tr><tr><td>Southlake</td><td>31,175</td><td>-0.3%</td><td>9,229</td><td>$250,000+</td><td>$1,014,500</td><td>$3,500</td><td>74.6%</td><td>8.9%</td><td>94.6%</td></tr><tr><td>Keller</td><td>46,078</td><td>+0.7%</td><td>16,462</td><td>$174,950</td><td>$594,300</td><td>$2,144</td><td>60.6%</td><td>10.2%</td><td>83.5%</td></tr><tr><td>North Richland Hills</td><td>70,843</td><td>+1.3%</td><td>27,446</td><td>$97,305</td><td>$360,700</td><td>$1,704</td><td>37.3%</td><td>21.2%</td><td>63.5%</td></tr><tr><td>Burleson</td><td>56,907</td><td>+19.5%</td><td>18,353</td><td>$93,928</td><td>$308,200</td><td>$1,685</td><td>34.0%</td><td>21.5%</td><td>72.1%</td></tr><tr><td>Mansfield</td><td>84,444</td><td>+16.3%</td><td>25,368</td><td>$121,126</td><td>$410,700</td><td>$1,954</td><td>42.5%</td><td>17.8%</td><td>71.5%</td></tr><tr><td>Cleburne</td><td>39,942</td><td>+27.7%</td><td>11,519</td><td>$70,656</td><td>$221,100</td><td>$1,322</td><td>20.3%</td><td>32.2%</td><td>60.4%</td></tr><tr><td>Weatherford</td><td>40,634</td><td>+31.6%</td><td>13,848</td><td>$81,516</td><td>$312,100</td><td>$1,527</td><td>30.5%</td><td>15.4%</td><td>61.5%</td></tr></tbody></table></div>
+  <div class="card" style="margin-top:26px"><h3>How to read these numbers for commercial space</h3>
+    <p style="margin:0 0 10px">Population and household growth show where customers and employees are moving. Median household income, home values and rents show spending power around a site. Bachelor's degree share and jobs help with office and medical demand, and jobs and establishments help with industrial and service demand. Use them alongside traffic counts, nearby tenants and the asking rent, not instead of them.</p>
+    <p class="fine" style="margin:0">See what is available here on the <a href="/listings.html" style="color:var(--accent2)">availability map</a>, or browse <a href="/areas.html" style="color:var(--accent2)">commercial space by area</a>.</p></div>
+  <div class="cta-box"><h3 style="margin-top:0">Looking for space in this market?</h3><p>Tell Luis the type of space, size and area. He will come back with options and explain what to expect on rent, terms and timing. No obligation.</p><a class="cta" href="/index.html#intake">Get started</a><a class="cta" style="background:#1e293b" href="/tools.html">Run the numbers</a><a class="cta" style="background:#1e293b" href="tel:+17134312622">Call 713-431-2622</a></div>
+  <div class="card" style="margin-top:26px"><h3>Other markets</h3><p style="margin:0"><a href="/demographics/houston.html" style="color:var(--accent2)">Houston</a> · <a href="/demographics/austin.html" style="color:var(--accent2)">Austin</a> · <a href="/demographics/san-antonio.html" style="color:var(--accent2)">San Antonio</a> · <a href="/demographics/other-texas-markets.html" style="color:var(--accent2)">Other Texas markets</a></p></div>
+  <p class="fine" style="max-width:900px;margin-top:18px">Source: U.S. Census Bureau QuickFacts, retrieved December 23, 2026. Population is the Vintage 2025 estimate for July 1, 2025, compared with the April 2020 estimates base. Income, housing, education and language figures are American Community Survey 5-year estimates for 2020 to 2024 (income in 2024 dollars). Jobs, employer establishments and payroll are County Business Patterns for 2023. Retail sales are from the 2022 Economic Census. Survey estimates carry margins of error, especially for smaller places. "n/a" means the Census Bureau did not publish the figure for that place. Area totals add up the counties listed, and averages shown for an area are weighted averages of the county figures, so treat them as approximations. These numbers are for general information and are not an appraisal or investment advice.</p>
+</section>
+<footer>
+  <div>© <span id="year"></span> OwnCommercial.ai.</div>
+  <div class="legal">Luis Montoya, Sales Agent, TREC License No. 838251-SA &nbsp;|&nbsp; Sponsoring Broker: Exp Commercial LLC, License No. 9010212-BB</div>
+  <div class="legal">
+    <a href="../legal/Information-About-Brokerage-Services.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a> &nbsp;|&nbsp;
+    <a href="../legal/TREC-Consumer-Protection-Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
